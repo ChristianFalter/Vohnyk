@@ -706,6 +706,10 @@ void main(){
 <script>
 {
   /* Куди надсилати заявки: вставте адресу (наприклад, Google Apps Script web app). Поки порожньо, заявка лише показує подяку. */
+  /* мітка джерела: ?src=insta (або utm_source) з посилання; тримається до кінця візиту, без мітки — direct */
+  const SRC = (() => { const ok = v => String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+    const q = new URLSearchParams(location.search), v = ok(q.get('src') || q.get('utm_source'));
+    try { if (v) sessionStorage.setItem('vk_src', v); return v || ok(sessionStorage.getItem('vk_src')) || 'direct'; } catch (_) { return v || 'direct'; } })();
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbziX2ipVnT7jEbPtqnkExh7HIAMFmz1v1OQ8wolwfu3vWZV1pWZdtdeMSvZOvyueZEz/exec';
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -886,7 +890,7 @@ void main(){
       want: (f.querySelector('input[name=want]:checked') || {}).value || '',
       note: $('note').value.trim(),
       website: $('website').value,
-      page: location.href, at: new Date().toString()
+      page: location.href, at: new Date().toString(), src: SRC
     };
     if (!data.name || !data.contact){ err.textContent = 'Вкажіть, будь ласка, ім\'я і контакт.'; return; }
     err.textContent = '';
