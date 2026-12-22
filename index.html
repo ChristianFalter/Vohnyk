@@ -124,7 +124,7 @@ section{padding:56px 0}
 .feat p{font-size:14px;line-height:20px;letter-spacing:-.022em}
 .ic{width:24px;height:24px;fill:none;stroke:var(--mustard);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .steps{counter-reset:krok}
 .step{padding:16px;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;align-items:start;counter-increment:krok}
 .step::before{content:counter(krok);grid-row:1/span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;line-height:24px;color:var(--mustard);background:rgba(232,169,30,.14);box-shadow:inset 0 0 0 1px rgba(232,169,30,.35)}
@@ -241,7 +241,6 @@ footer .wrap{padding-inline:28px}
 
 <section id="keruvannya"><div class="wrap">
   <h2>Керування з телефона</h2>
-  <p>Лампи працюють на відкритій прошивці WLED. Окремий акаунт чи хмара не потрібні: лампа і телефон спілкуються через вашу домашню мережу Wi-Fi.</p>
   <div class="steps">
     <div class="step glass"><b>Підключіть до Wi-Fi</b><p>Один раз, за пару хвилин, з телефона.</p></div>
     <div class="step glass"><b>Відкрийте WLED</b><p>Безкоштовний застосунок для iPhone і Android або просто браузер.</p></div>
