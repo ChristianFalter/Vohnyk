@@ -210,11 +210,11 @@ footer .wrap{padding-inline:28px}
   <div id="panel" role="tabpanel" aria-labelledby="t-panel">
     <p>Молочний акрил, за яким світло росте знизу одним м'яким горбом, як полум'я багаття. Що вищий рівень, то вище піднімається вогонь. На максимумі світиться вся площина.</p>
     <img class="shot" src="img/panel.webp" width="1536" height="1024" alt="Багаття Вогника крупним планом: молочний акрил світиться теплим світлом знизу, дерев’яна основа" loading="lazy" decoding="async">
-    <div class="shots2"><img src="img/panel-makro.webp" width="1024" height="1024" alt="Край Багаття макро: акрил світиться теплим світлом у пазу дерев’яної основи" loading="lazy" decoding="async"><img src="img/panel-zboku.webp" width="1024" height="1024" alt="Багаття збоку біля стіни: тонкий профіль, дерев’яна рамка й тепла пляма світла на паркеті" loading="lazy" decoding="async"></div>
+    <div class="shots2"><img src="img/panel-makro.webp" width="1024" height="1024" alt="Край Багаття макро: акрил світиться теплим світлом у пазу дерев’яної основи" loading="lazy" decoding="async"><img src="img/panel-zboku.webp" width="1024" height="1024" alt="Багаття збоку біля стіни: акрил без рамки й легкий задник у дерев’яній основі, тепла пляма світла на паркеті" loading="lazy" decoding="async"></div>
     <div class="feats">
       <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="16" rx="1.5"/><path d="M7 18.5C8.5 11 15.5 11 17 18.5"/><path d="M3.5 21.5h17"/></svg><p>Молочний акрил розсіює світло без видимих світлодіодів</p></div>
       <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.4 10.9c.6.4.9 1.1.9 1.8v.3h5v-.3c0-.7.3-1.4.9-1.8A6 6 0 0 0 12 3z"/></svg><p>Тепле біле 3000K</p></div>
-      <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="8" cy="12" rx="4.5" ry="7.5"/><ellipse cx="8" cy="12" rx="1.8" ry="3.2"/><path d="M8 4.5h8.5c2.5 0 4.5 3.4 4.5 7.5s-2 7.5-4.5 7.5H8"/></svg><p>Рамка й основа з дерева</p></div>
+      <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="8" cy="12" rx="4.5" ry="7.5"/><ellipse cx="8" cy="12" rx="1.8" ry="3.2"/><path d="M8 4.5h8.5c2.5 0 4.5 3.4 4.5 7.5s-2 7.5-4.5 7.5H8"/></svg><p>Без рамки, лише дерев’яна основа</p></div>
     </div>
     <div class="sizes">
       <div class="size glass"><span>Велика</span><b>32 × 48 см</b><span>Блок живлення в розетку</span></div>
@@ -501,10 +501,8 @@ function VohnykRoom(THREE){
   for (const [id, W, H] of [['panel-mala', .167, .317], ['panel-velyka', .32, .48]]){
     const g = new THREE.Group(); g.position.set(tableX, TY, tableZ); s.add(g);
     rbox(g, W + .06, .04, .12, .008, woodL, 0, .02, 0);
-    /* тонка рамка замість суцільного задника: крізь напівпрозорий акрил видно кімнату */
-    const fm = M('#2b2119', { roughness: .6 });
-    box(g, .007, H + .014, .02, fm, -(W / 2 + .0035), .04 + H / 2, -.006, false); box(g, .007, H + .014, .02, fm, W / 2 + .0035, .04 + H / 2, -.006, false);
-    box(g, W + .014, .007, .02, fm, 0, .04 + H + .0035, -.006, false);
+    /* без торцевих рамок: акрил і легкий задник просто стоять у дерев'яній основі */
+    box(g, W, H, .002, M('#f2e6d4', { roughness: .25, transparent: true, opacity: .18, depthWrite: false }), 0, .04 + H / 2, -.001, false);
     /* легкий задник (HDF зі світлодіодами за акрилом): напівпрозорий, щоб акрил лишався легким */
     add(g, new THREE.PlaneGeometry(W, H), M('#9a7f60', { roughness: .9, transparent: true, opacity: .55, depthWrite: false }), 0, .04 + H / 2, -.014, false);
     add(g, new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: fire, toneMapped: false, transparent: true }), 0, .04 + H / 2, .0005, false);
@@ -573,7 +571,6 @@ function VohnykRoom(THREE){
   }
   return { scene: s, camera: cam, fit, set, setLamp, initEnv, get lamp(){ return cur; }, get kind(){ return lamps[cur].kind; } };
 }
-
 </script>
 <script>
 /*! digital-plasma.js — WebGL wave gradient web component (Digital plasma). No dependencies. */
