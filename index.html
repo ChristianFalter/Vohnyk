@@ -489,7 +489,7 @@ function VohnykRoom(THREE){
     const g = new THREE.Group(); g.position.set(tableX, TY, tableZ); s.add(g);
     const bw = H < .3 ? .09 : .12;
     rbox(g, bw, .05, bw, .008, woodL, 0, .025, 0);
-    const tube = cyl(g, .03, .03, H, M('#efdcc0', { roughness: .4, emissive: C('#4e3d2b'), transparent: true, opacity: .72 }), 0, .05 + H / 2, 0, false); tube.receiveShadow = false;
+    const tube = cyl(g, .03, .03, H, M('#efdcc0', { roughness: .4, emissive: C('#4e3d2b'), transparent: true, opacity: .45, depthWrite: false }), 0, .05 + H / 2, 0, false); tube.receiveShadow = false;
     cyl(g, .031, .031, .006, M('#d8d2c8', { roughness: .4 }), 0, .05 + H + .003, 0, false);
     const litM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false,
       uniforms: { edge: { value: 0 }, soft: { value: .14 * H } },
@@ -501,7 +501,10 @@ function VohnykRoom(THREE){
   for (const [id, W, H] of [['panel-mala', .167, .317], ['panel-velyka', .32, .48]]){
     const g = new THREE.Group(); g.position.set(tableX, TY, tableZ); s.add(g);
     rbox(g, W + .06, .04, .12, .008, woodL, 0, .02, 0);
-    rbox(g, W + .014, H + .014, .02, .004, M('#2b2119', { roughness: .6 }), 0, .04 + H / 2, -.012, false);
+    /* тонка рамка замість суцільного задника: крізь напівпрозорий акрил видно кімнату */
+    const fm = M('#2b2119', { roughness: .6 });
+    box(g, .007, H + .014, .02, fm, -(W / 2 + .0035), .04 + H / 2, -.006, false); box(g, .007, H + .014, .02, fm, W / 2 + .0035, .04 + H / 2, -.006, false);
+    box(g, W + .014, .007, .02, fm, 0, .04 + H + .0035, -.006, false);
     add(g, new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: fire, toneMapped: false, transparent: true }), 0, .04 + H / 2, .0005, false);
     lamps[id] = { g, kind: 'panel', W, H };
   }
@@ -545,7 +548,7 @@ function VohnykRoom(THREE){
           const u = (x + .5) / FW, sn = Math.sin(Math.PI * u), flk = .025 * Math.sin(t * 3 + u * 11);
           const h = cl(level * 2 - (1 - sn) + flk), a = ss(vb - .16, vb + .08, h), sc = .35 * ss(vb - .5, vb + .12, h), i = (y * FW + x) * 4, dim = 150 + 25 * Math.min(1, level * 1.4) + 40 * sc;
           /* неосвітлений опал: молочний білий, трохи підсвічений розсіяним світлом зсередини */
-          fd[i] = dim + (255 - dim) * a; fd[i+1] = dim * .91 + (215 + 38 * vb - dim * .91) * a; fd[i+2] = dim * .74 + (150 + 75 * vb - dim * .74) * a; fd[i+3] = 255 * (.55 + .45 * Math.max(a, sc * 1.6));
+          fd[i] = dim + (255 - dim) * a; fd[i+1] = dim * .91 + (215 + 38 * vb - dim * .91) * a; fd[i+2] = dim * .74 + (150 + 75 * vb - dim * .74) * a; fd[i+3] = 255 * (.32 + .68 * Math.max(a, sc * 1.4));
         } }
       fire.needsUpdate = true;
       const sz = L.H / .48, PY = TY + .04, cy = PY + L.H * Math.min(1, level) * .45, on = Math.min(1, level * 3);
