@@ -81,10 +81,14 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mustard);background:tran
 .shots2 img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 0 0 .5px rgba(255,255,255,.1)}
 .btn.dock{transition:opacity .25s,transform .25s}
 .btn.dock.away{opacity:0;transform:translateY(16px);pointer-events:none}
-.ltabs{display:flex;gap:16px;margin-bottom:20px;padding-inline:12px}
+.ltabs{display:flex;gap:16px;margin-bottom:12px;padding-inline:12px}
 .ltabs h2{margin:0;padding:0}
 .ltabs button{all:unset;cursor:pointer;font:inherit;color:var(--c1);opacity:.6;transition:opacity .2s;border-radius:8px}
 .ltabs button[aria-selected=true]{opacity:1}
+.ltabs button{position:relative;padding-bottom:8px}
+.ltabs button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--mustard);transform:scaleX(0);transition:transform .25s}
+.ltabs button[aria-selected=true]::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.ltabs button::after{transition:none}}
 .ltabs button:focus-visible{outline:2px solid #00C8FA;outline-offset:4px}
 section{padding:56px 0}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
