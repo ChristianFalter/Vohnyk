@@ -121,10 +121,9 @@ function showGate(text, bad) {
 }
 function initGis() {
   if (gisInit || !window.google || !google.accounts || !google.accounts.id) return;
-  google.accounts.id.initialize({ client_id: C.clientId, callback: onCredential, auto_select: true, cancel_on_tap_outside: false,
-    use_fedcm_for_prompt: true, itp_support: true, ux_mode: 'popup' });
+  // Лише кнопка входу: без автоматичного вікна One Tap.
+  google.accounts.id.initialize({ client_id: C.clientId, callback: onCredential, auto_select: false, ux_mode: 'popup' });
   google.accounts.id.renderButton($('gbtn'), { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', locale: 'uk' });
-  try { google.accounts.id.prompt(); } catch (e) {}
   gisInit = true;
 }
 window.__gis = () => { if (!gate.hidden) initGis(); };
