@@ -162,8 +162,9 @@ details{padding:0;box-shadow:inset 0 -.5px 0 var(--line)}
 details:last-child{box-shadow:none}
 summary{cursor:pointer;font-weight:700;font-size:16px;line-height:24px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:24px;height:24px;background:var(--c2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/24px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/24px no-repeat;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
+summary::after{content:"";flex:none;width:24px;height:24px;background:var(--c2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/24px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/24px no-repeat;transition:transform .38s cubic-bezier(.22,.8,.24,1)}
+details.is-open summary::after{transform:rotate(45deg)}
+details{overflow:hidden}
 details p{color:var(--c2);padding:0 16px 16px;max-width:none}
 
 footer{padding:32px 0 48px;color:var(--c2);font-size:13px;line-height:16px}
@@ -776,6 +777,30 @@ void main(){
       g = P.size ? { t: z.s > 1.01 ? 'pan' : 'swipe', x0: [...P.values()][0].x, y0: [...P.values()][0].y, zx: z.x, zy: z.y, dx: 0, dy: 0 } : null;
     };
     T.addEventListener('pointerup', up); T.addEventListener('pointercancel', up);
+  }
+
+
+  /* Плавний акордеон: висота й прозорість відповіді, хрестик обертається синхронно */
+  {
+    const E = 'cubic-bezier(.22,.8,.24,1)', D = 380, still = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('.faq details').forEach(d => {
+      const s = d.querySelector('summary'), body = d.querySelector('p');
+      if (d.open) d.classList.add('is-open');
+      let anim = null;
+      s.addEventListener('click', e => {
+        e.preventDefault();
+        const opening = !d.classList.contains('is-open');
+        d.classList.toggle('is-open', opening);
+        if (still.matches){ d.open = opening; return; }
+        const from = d.getBoundingClientRect().height;
+        if (anim) anim.cancel();
+        if (opening) d.open = true;
+        const to = opening ? d.scrollHeight : s.offsetHeight;
+        anim = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: D, easing: E });
+        if (body) body.animate(opening ? [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 1 }, { opacity: 0 }], { duration: opening ? D : D * .6, easing: E, fill: 'none' });
+        anim.onfinish = () => { anim = null; if (!opening) d.open = false; };
+      });
+    });
   }
 
   /* Заявка */
