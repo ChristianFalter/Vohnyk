@@ -206,7 +206,7 @@ footer .wrap{padding-inline:28px}
       <button type="button" data-lamp="panel-velyka" aria-pressed="true">Багаття</button>
       <button type="button" data-lamp="truba-velyka" aria-pressed="false">Стовп</button>
     </div>
-    <div class="ctrl glass"><input id="lvl" type="range" min="0" max="100" value="50" aria-label="Яскравість обраної лампи"></div>
+    <div class="ctrl glass"><input id="lvl" type="range" min="0" max="100" step="any" value="50" aria-label="Яскравість обраної лампи"></div>
   </div></div>
 </header>
 
@@ -734,7 +734,23 @@ void main(){
     R.setLamp(picker.querySelector('[aria-pressed=true]').dataset.lamp);
     draw(R.set(lv())); kick();
     /* поки вантажаться текстури, шейдери вже скомпільовані; потім сцена плавно з'являється */
-    R.ready.then(() => requestAnimationFrame(() => { draw(true); r3.domElement.classList.add('on'); }));
+    R.ready.then(() => requestAnimationFrame(() => { draw(true); r3.domElement.classList.add('on'); setTimeout(hint, 900); }));
+    /* одноразова підказка: повзунок м'яко ходить вправо-вліво й повертається, полум'я йде за ним; зупиняється від першого дотику */
+    let hintOff = reduce;
+    const stopHint = () => { hintOff = true; };
+    for (const ev of ['pointerdown', 'keydown', 'touchstart']) lvl.addEventListener(ev, stopHint, { once: true, passive: true });
+    function hint(){
+      if (hintOff || scrollY > innerHeight * .5) return;
+      const v0 = +lvl.value, keys = [[0, 0], [.42, 20], [1.08, -16], [1.6, 0]], dur = 1600, t0 = performance.now();
+      const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+      const at = u => { for (let i = 1; i < keys.length; i++){ const [a, va] = keys[i - 1], [b, vb] = keys[i];
+          if (u <= b) return va + (vb - va) * ease((u - a) / (b - a)); } return 0; };
+      const step = now => { if (hintOff){ return; }
+        const u = Math.min(1.6, (now - t0) / dur * 1.6);
+        lvl.value = Math.max(0, Math.min(100, v0 + at(u))); draw(R.set(lv()));
+        if (u < 1.6) requestAnimationFrame(step); else { lvl.value = v0; draw(R.set(lv())); } };
+      requestAnimationFrame(step);
+    }
   }
   };
   requestAnimationFrame(() => setTimeout(start3D, 0));
