@@ -505,6 +505,8 @@ function VohnykRoom(THREE){
     const fm = M('#2b2119', { roughness: .6 });
     box(g, .007, H + .014, .02, fm, -(W / 2 + .0035), .04 + H / 2, -.006, false); box(g, .007, H + .014, .02, fm, W / 2 + .0035, .04 + H / 2, -.006, false);
     box(g, W + .014, .007, .02, fm, 0, .04 + H + .0035, -.006, false);
+    /* легкий задник (HDF зі світлодіодами за акрилом): напівпрозорий, щоб акрил лишався легким */
+    add(g, new THREE.PlaneGeometry(W, H), M('#9a7f60', { roughness: .9, transparent: true, opacity: .55, depthWrite: false }), 0, .04 + H / 2, -.014, false);
     add(g, new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: fire, toneMapped: false, transparent: true }), 0, .04 + H / 2, .0005, false);
     lamps[id] = { g, kind: 'panel', W, H };
   }
