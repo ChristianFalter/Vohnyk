@@ -53,9 +53,13 @@ nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
 .hero3d .lead{color:var(--c2)}
 .hero3d .ctrl{max-width:480px}
 /* Tab / Segmented — iOS System 2.0, Style=Glass, Surface=On media: смуга 48, відступ 4, таби 40, радіус Full, активна таба напівпрозора */
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;padding:4px;max-width:392px;border-radius:999px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
-.seg button{height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:14px;line-height:20px;font-weight:600;letter-spacing:-.23px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.seg button[aria-pressed=true]{background:rgba(255,255,255,.8);color:#000}
+/* Перемикач як Bottom bar з Razom (iOS System 2.0): скляна капсула, padding 4, пункти 112×56, обрана пігулка світла й переїжджає */
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);justify-self:start;padding:4px;border-radius:999px;background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(6px) saturate(1.6);backdrop-filter:blur(6px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),inset 1.5px 1.5px 1px -1px rgba(255,255,255,.6),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.3)}
+.seg::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 2);border-radius:999px;background:#CDD2D7;box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+.seg:has(button:nth-child(2)[aria-pressed=true])::before{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;height:56px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#E6EBF0;font:inherit;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.0043em;cursor:pointer;white-space:nowrap;transition:color .25s}
+.seg button[aria-pressed=true]{color:#000}
+@media(prefers-reduced-motion:reduce){.seg::before{transition:none}}
 /* Кнопка зі скла (Glass): матове скло на всю ширину */
 .btn.frost{width:100%;height:56px;background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.25)}
 .btn.frost:hover{background:rgba(255,255,255,.2)}
