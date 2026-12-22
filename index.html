@@ -6,6 +6,8 @@
 <title>Vohnyk — теплі лампи з керуванням з телефона</title>
 <meta name="claude:search" content="Лендінг двох LED-ламп Vohnyk: «Стовп» і «Багаття», теплого білого світла на дерев'яній основі, з керуванням з телефона. На першому екрані 3D-кімната з ялинкою, де можна обрати лампу й змінити її яскравість, а внизу форма заявки на передзамовлення. Темна тепла сторінка в дусі продуктового лендінгу.">
 <meta name="description" content="Vohnyk: лампи «Стовп» і «Багаття» теплого білого світла 3000K на дерев'яній основі. Яскравість і ефекти з телефона. Залиште заявку, щоб дізнатися ціну першими.">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" crossorigin>
+<link rel="preload" as="image" href="img/tex/t0.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t1.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t2.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t3.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t4.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t5.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t6.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t7.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t8.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t9.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t11.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t12.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t13.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t14.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t15.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -78,7 +80,8 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 .scene{display:grid;gap:12px}
 .view{position:relative;aspect-ratio:4/3;border-radius:32px;overflow:hidden;background:#0c0705;isolation:isolate;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
-.view canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s ease}
+.view canvas.gl.on{opacity:1}
 .ctrl{display:flex;align-items:center;gap:12px;padding:4px 16px;border-radius:24px}
 .ctrl label{font-size:14px;line-height:20px;font-weight:600;color:var(--c2);white-space:nowrap}
 .ctrl output{font-variant-numeric:tabular-nums;font-weight:600;width:3.2em;text-align:right}
@@ -303,7 +306,10 @@ footer .wrap{padding-inline:28px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 /* Вогник v2: одна 3D-кімната з ялинкою на весь екран (three.js r128). Лампу можна замінити: Труба чи Панель, мала чи велика. */
-function VohnykRoom(THREE){
+function VohnykRoom(THREE, opt = {}){
+  /* Текстури заздалегідь «запечені» у файли (img/tex/tN.webp, без втрат): браузеру не треба рахувати ~1,5 млн пікселів на старті.
+     Якщо файла немає чи він не завантажився, текстура рахується тут, як раніше. */
+  const baked = opt.baked || null, waits = []; let texN = 0;
   const C = h => new THREE.Color(h).convertSRGBToLinear();
   const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
   const vn = (x, y) => { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx*fx*(3-2*fx), v = fy*fy*(3-2*fy);
@@ -312,17 +318,34 @@ function VohnykRoom(THREE){
   const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t*t*(3-2*t); };
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
-  function tex(w, h, fn, rep, lin){
+  function pixels(w, h, fn){
     const d = new Uint8Array(w * h * 4);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
       const c = fn(x, h - 1 - y), i = (y * w + x) * 4;
       d[i] = cl(c[0], 0, 255); d[i+1] = cl(c[1], 0, 255); d[i+2] = cl(c[2], 0, 255); d[i+3] = c[3] == null ? 255 : cl(c[3], 0, 255);
     }
-    const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat);
+    return d;
+  }
+  function tex(w, h, fn, rep, lin){
+    const k = texN++, b = baked && baked.list[k];
+    let t;
+    if (b && b[0] === w && b[1] === h){
+      t = new THREE.DataTexture(new Uint8Array(w * h * 4), w, h, THREE.RGBAFormat); t.needsUpdate = true;
+      waits.push(new Promise(res => {
+        const img = new Image(), done = d => { t.image.data = d; t.needsUpdate = true; res(); };
+        img.onload = () => { try { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+            g.drawImage(img, 0, 0); done(new Uint8Array(g.getImageData(0, 0, w, h).data.buffer)); } catch (e) { done(pixels(w, h, fn)); } };
+        img.onerror = () => done(pixels(w, h, fn));
+        img.src = baked.base + 't' + k + '.webp';
+      }));
+    } else {
+      t = new THREE.DataTexture(pixels(w, h, fn), w, h, THREE.RGBAFormat);
+      t.needsUpdate = true;
+    }
     t.magFilter = t.minFilter = THREE.LinearFilter;
     if (!lin) t.encoding = THREE.sRGBEncoding;
     if (rep){ t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
-    t.needsUpdate = true; return t;
+    return t;
   }
   const wood = (base, rep = [1, 1]) => { const b = rgb(base); return tex(256, 256, (x, y) => {
     const g = vn(x * .02, y * .45) * .6 + vn(x * .09, y * 1.4) * .4, s = .8 + .32 * g + .05 * Math.sin(y * .9 + vn(x * .01, y * .04) * 25);
@@ -574,7 +597,7 @@ function VohnykRoom(THREE){
     const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromEquirectangular(env);
     glassMats.forEach(m => { m.envMap = rt.texture; m.envMapIntensity = .9; m.needsUpdate = true; }); pm.dispose();
   }
-  return { scene: s, camera: cam, fit, set, setLamp, initEnv, get lamp(){ return cur; }, get kind(){ return lamps[cur].kind; } };
+  return { scene: s, camera: cam, fit, set, setLamp, initEnv, ready: Promise.all(waits), get lamp(){ return cur; }, get kind(){ return lamps[cur].kind; } };
 }
 </script>
 <script>
@@ -681,9 +704,12 @@ void main(){
   let R = null, r3 = null;
   /* повзунок посередині = вогонь на рівні 40%: м'яка крива */
   const lv = () => Math.pow(+lvl.value / 100, 1.32);
+  const BAKED = { base: 'img/tex/', list: [[256,256],[512,512],[256,320],[256,320],[256,256],[256,64],[128,128],[128,128],[64,128],[128,128],null,[256,256],[256,256],[128,128],[128,128],[256,256]] };
+  /* сцену будуємо одразу після першого кадру сторінки, щоб текст і кнопки з'являлися миттєво */
+  const start3D = () => {
   try {
     if (window.THREE){
-      R = VohnykRoom(THREE);
+      R = VohnykRoom(THREE, { baked: BAKED });
       r3 = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
       r3.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
       r3.shadowMap.enabled = true; r3.shadowMap.type = THREE.PCFSoftShadowMap; r3.shadowMap.autoUpdate = false; r3.shadowMap.needsUpdate = true;
@@ -707,7 +733,11 @@ void main(){
     try { R.initEnv(r3); } catch (e) { console.warn(e); }
     R.setLamp(picker.querySelector('[aria-pressed=true]').dataset.lamp);
     draw(R.set(lv())); kick();
+    /* поки вантажаться текстури, шейдери вже скомпільовані; потім сцена плавно з'являється */
+    R.ready.then(() => requestAnimationFrame(() => { draw(true); r3.domElement.classList.add('on'); }));
   }
+  };
+  requestAnimationFrame(() => setTimeout(start3D, 0));
 
 
   /* Таби «Багаття / Стовп» у блоці про лампи */
