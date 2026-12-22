@@ -188,8 +188,7 @@ footer .wrap{padding-inline:28px}
 <header class="hero3d" id="top">
   <div class="view" id="room" role="img" aria-label="3D-кімната з ялинкою, де стоїть обрана лампа Вогник"></div>
   <div class="top"><div class="wrap">
-    <h1>Теплі лампи</h1>
-    <p class="lead">Оберіть лампу й потягніть повзунок, щоб побачити її світло.</p>
+    <h1>Створюємо затишок</h1>
   </div></div>
   <div class="over"><div class="wrap">
     <div class="seg" id="picker" role="group" aria-label="Оберіть лампу">
@@ -295,7 +294,7 @@ footer .wrap{padding-inline:28px}
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
-/* Вогник v2: одна 3D-кімната з ялинкою на весь екран (three.js r128). Лампу можна замінити: Стовп чи Багаття. */
+/* Вогник v2: одна 3D-кімната з ялинкою на весь екран (three.js r128). Лампу можна замінити: Труба чи Панель, мала чи велика. */
 function VohnykRoom(THREE){
   const C = h => new THREE.Color(h).convertSRGBToLinear();
   const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
@@ -487,7 +486,7 @@ function VohnykRoom(THREE){
     const g = new THREE.Group(); g.position.set(tableX, TY, tableZ); s.add(g);
     const bw = H < .3 ? .09 : .12;
     rbox(g, bw, .05, bw, .008, woodL, 0, .025, 0);
-    const tube = cyl(g, .03, .03, H, M('#ece6dc', { roughness: .3, transparent: true, opacity: .9 }), 0, .05 + H / 2, 0, false); tube.receiveShadow = false;
+    const tube = cyl(g, .03, .03, H, M('#f3efe8', { roughness: .45, emissive: C('#6b6256') }), 0, .05 + H / 2, 0, false); tube.receiveShadow = false;
     cyl(g, .031, .031, .006, M('#d8d2c8', { roughness: .4 }), 0, .05 + H + .003, 0, false);
     const litM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false,
       uniforms: { edge: { value: 0 }, soft: { value: .14 * H } },
@@ -541,8 +540,9 @@ function VohnykRoom(THREE){
       for (let y = 0; y < FH; y++){ const vb = (y + .5) / FH;
         for (let x = 0; x < FW; x++){
           const u = (x + .5) / FW, sn = Math.sin(Math.PI * u), flk = .025 * Math.sin(t * 3 + u * 11);
-          const h = cl(level * 2 - (1 - sn) + flk), a = ss(vb - .16, vb + .08, h), i = (y * FW + x) * 4, dim = 26 + 70 * Math.min(1, level * 1.4);
-          fd[i] = dim + (255 - dim) * a; fd[i+1] = dim * .9 + (205 + 45 * vb - dim * .9) * a; fd[i+2] = dim * .78 + (140 + 80 * vb - dim * .78) * a; fd[i+3] = 255;
+          const h = cl(level * 2 - (1 - sn) + flk), a = ss(vb - .16, vb + .08, h), sc = .35 * ss(vb - .5, vb + .12, h), i = (y * FW + x) * 4, dim = 168 + 22 * Math.min(1, level * 1.4) + 30 * sc;
+          /* неосвітлений опал: молочний білий, трохи підсвічений розсіяним світлом зсередини */
+          fd[i] = dim + (255 - dim) * a; fd[i+1] = dim * .975 + (215 + 38 * vb - dim * .975) * a; fd[i+2] = dim * .93 + (150 + 75 * vb - dim * .93) * a; fd[i+3] = 255;
         } }
       fire.needsUpdate = true;
       const sz = L.H / .48, PY = TY + .04, cy = PY + L.H * Math.min(1, level) * .45, on = Math.min(1, level * 3);
