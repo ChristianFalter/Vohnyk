@@ -491,7 +491,7 @@ function VohnykRoom(THREE){
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: C('#ffb767'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); s.add(glow);
 
   const cam = new THREE.PerspectiveCamera(42, 4 / 3, .05, 30);
-  const base = { fov: 44, pos: [.2, .42, 2.45] }, look = [.38, .26, -.6], tall = { pos: [.56, .34, 1.78], look: [.6, .14, -.6] };
+  const base = { fov: 44, pos: [tableX, .42, 2.45] }, look = [tableX, .26, -.6], tall = { pos: [tableX, .34, 1.78], look: [tableX, .14, -.6] };
   const hf = 2 * Math.atan(Math.tan(base.fov * Math.PI / 360) * (4 / 3));
   function fit(aspect){
     const v = 2 * Math.atan(Math.tan(hf / 2) / aspect) * 180 / Math.PI;
