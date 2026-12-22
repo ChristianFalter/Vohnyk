@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вогник — теплі лампи з керуванням з телефона</title>
+<meta name="claude:search" content="Лендінг двох LED-ламп «Вогник»: «Труба» і «Панель», теплого білого світла на дерев'яній основі, з керуванням з телефона. На першому екрані 3D-кімната з ялинкою, де можна обрати лампу й змінити її яскравість, а внизу форма заявки на передзамовлення. Темна тепла сторінка в дусі продуктового лендінгу.">
+<meta name="description" content="Вогник: лампи «Труба» і «Панель» теплого білого світла 3000K на дерев'яній основі. Яскравість і ефекти з телефона. Залиште заявку, щоб дізнатися ціну першими.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Типографіка й правила — як в iOS System 2.0 (Night): SF Pro через системний стек, Inter як запасний; картки 24, поля 48/24, кнопки-пігулки */
+:root{color-scheme:dark;--c1:#E6EBF0;--c2:#A0A5AA;--c3:#787D82;--line:rgba(255,255,255,.12);--card:rgba(5,2,1,.5);--field:rgba(0,0,0,.4);--focus:#00C8FA;--mustard:#E8A91E;--on:#000}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#050100;color:var(--c1);font:16px/24px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.0043em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1{font-weight:700;font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-weight:700;font-size:28px;line-height:32px;letter-spacing:.0136em;margin-bottom:12px}
+h3{font-weight:700;font-size:20px;line-height:28px;letter-spacing:-.0225em}
+p{max-width:60ch}
+p+p{margin-top:12px}
+#bgfx{position:fixed;inset:0;z-index:-2;background:#050100}
+.scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(4,1,0,.22),rgba(4,1,0,.55))}
+a{color:var(--c1)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1118px;margin:0 auto;padding:0 16px}
+.small{font-size:14px;line-height:20px;letter-spacing:-.022em;color:var(--c2)}
+.glass{background:var(--card);border-radius:24px;box-shadow:inset 0 0 0 .5px var(--line);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 24px;border-radius:56px;background:var(--c1);color:var(--on);font-family:inherit;font-weight:600;font-size:16px;line-height:24px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+
+nav{position:sticky;top:0;z-index:5;isolation:isolate}
+nav::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-32px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(5,2,1,.72) 0,rgba(5,2,1,.55) 55%,rgba(5,2,1,0) 100%);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);-webkit-mask-image:linear-gradient(#000 0,#000 50%,transparent 100%);mask-image:linear-gradient(#000 0,#000 50%,transparent 100%)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{padding-inline:12px;font-weight:700;font-size:20px;line-height:28px;letter-spacing:-.0225em;color:var(--c1);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo i{width:12px;height:18px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3d0,var(--mustard) 60%,#b87a0a);box-shadow:0 0 14px var(--mustard)}
+nav .links{margin-left:auto;display:flex;gap:20px}
+nav .links a{color:var(--c2);text-decoration:none;font-size:14px;line-height:20px;font-weight:600}
+nav .links a:hover{color:var(--c1)}
+nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+.hero3d{position:relative;height:var(--vh,100svh);min-height:480px;margin-top:-64px;overflow:hidden;background:#0e0805}
+.hero3d .view{position:absolute;inset:0;border-radius:0;aspect-ratio:auto;box-shadow:none;background:radial-gradient(60% 50% at 60% 55%,#3a2312,#0e0805)}
+.hero3d .top{position:absolute;left:0;right:0;top:0;padding:80px 0 96px;background:linear-gradient(rgba(5,2,1,.85),rgba(5,2,1,.55) 60%,rgba(5,2,1,0));pointer-events:none}
+.hero3d .top .wrap{display:grid;gap:12px}
+.hero3d .over{position:absolute;left:0;right:0;bottom:0;padding:72px 0 calc(88px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(5,2,1,0),rgba(5,2,1,.7) 45%,rgba(5,2,1,.88))}
+.hero3d .over .wrap{display:grid;gap:12px}
+.hero3d h1,.hero3d .lead{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero3d .lead{color:var(--c2)}
+.hero3d .ctrl{max-width:480px}
+/* Tab / Segmented — iOS System 2.0, Style=Glass, Surface=On media: смуга 48, відступ 4, таби 40, радіус Full, активна таба напівпрозора */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;padding:4px;max-width:392px;border-radius:999px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+.seg button{height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:14px;line-height:20px;font-weight:600;letter-spacing:-.23px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.8);color:#000}
+/* Кнопка зі скла (Glass): матове скло на всю ширину */
+.btn.frost{width:100%;height:56px;background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.25)}
+.btn.frost:hover{background:rgba(255,255,255,.2)}
+/* прибита до низу екрана; текст гірчичний, як галочки у формі */
+.btn.dock{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;max-width:1086px;margin:0 auto;color:var(--mustard)}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.hero{padding:56px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1,.hero .lead{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero .lead{margin-top:16px;color:var(--c2)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:24px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}#sTube{order:-1}}
+
+.scene{display:grid;gap:12px}
+.view{position:relative;aspect-ratio:4/3;border-radius:32px;overflow:hidden;background:#0c0705;isolation:isolate;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.view canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctrl{display:flex;align-items:center;gap:12px;padding:4px 16px;border-radius:24px}
+.ctrl label{font-size:14px;line-height:20px;font-weight:600;color:var(--c2);white-space:nowrap}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:600;width:3.2em;text-align:right}
+input[type=range]{flex:1;height:44px;accent-color:var(--mustard);background:transparent}
+
+.shot{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:24px;margin:24px 0 0;box-shadow:0 0 0 .5px rgba(255,255,255,.1)}
+.shots2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}
+.shots2 img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 0 0 .5px rgba(255,255,255,.1)}
+.btn.dock{transition:opacity .25s,transform .25s}
+.btn.dock.away{opacity:0;transform:translateY(16px);pointer-events:none}
+.ltabs{display:flex;gap:16px;margin-bottom:20px;padding-inline:12px}
+.ltabs h2{margin:0;padding:0}
+.ltabs button{all:unset;cursor:pointer;font:inherit;color:var(--c1);opacity:.6;transition:opacity .2s;border-radius:8px}
+.ltabs button[aria-selected=true]{opacity:1}
+.ltabs button:focus-visible{outline:2px solid #00C8FA;outline-offset:4px}
+section{padding:56px 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.size{padding:16px}
+.size b{display:block;font-weight:700;font-size:24px;line-height:32px;letter-spacing:-.011em;margin:2px 0 4px}
+.size span{color:var(--c2);font-size:14px;line-height:20px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(max-width:600px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat:last-child:nth-child(odd){grid-column:1/-1}}
+.feat{padding:16px;display:grid;gap:12px;align-content:start}
+.feat p{font-size:14px;line-height:20px;letter-spacing:-.022em}
+.ic{width:24px;height:24px;fill:none;stroke:var(--mustard);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.step{padding:16px}
+.step b{display:block;font-weight:700;font-size:16px;line-height:24px;margin-bottom:4px}
+.step p{color:var(--c2);font-size:14px;line-height:20px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.why div{padding:16px}
+.why b{display:block;font-weight:700;font-size:24px;line-height:32px;letter-spacing:-.011em;color:var(--mustard);margin-bottom:4px}
+.why span{color:var(--c2);font-size:14px;line-height:20px}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+form{padding:16px;display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field>span,fieldset legend{font-size:14px;line-height:20px;font-weight:600;letter-spacing:-.016em;color:var(--c2)}
+input[type=text],textarea{font-family:inherit;font-size:16px;line-height:24px;color:var(--c1);background:var(--field);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:24px;padding:12px 16px;min-height:48px;width:100%;-webkit-appearance:none;appearance:none}
+input[type=text]:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 1px var(--focus)}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.pick label{position:relative;display:block;border-radius:24px;overflow:hidden;background:var(--field);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:box-shadow .2s}
+.pick label:has(input:checked){box-shadow:inset 0 0 0 2px var(--mustard)}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick label:has(input:focus-visible){outline:2px solid #00C8FA;outline-offset:2px}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;opacity:.55;transition:opacity .2s}
+.pick label:has(input:checked) img{opacity:1}
+.pick span{display:block;padding:12px 16px 14px;font-weight:600;font-size:16px;line-height:24px;color:var(--c2)}
+.pick label:has(input:checked) span{color:var(--mustard)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:48px;padding:0 16px;border-radius:24px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.opts label:has(input:checked){box-shadow:inset 0 0 0 1px var(--mustard)}
+.opts input{width:20px;height:20px;accent-color:var(--mustard)}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.err{color:#E7476F;font-size:14px;line-height:20px;min-height:20px}
+.done{text-align:center;padding:40px 16px}
+.done p{margin:8px auto 0;color:var(--c2)}
+
+.faq{padding:4px 0}
+details{padding:0;box-shadow:inset 0 -.5px 0 var(--line)}
+details:last-child{box-shadow:none}
+summary{cursor:pointer;font-weight:700;font-size:16px;line-height:24px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:24px;height:24px;background:var(--c2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/24px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/24px no-repeat;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--c2);padding:0 16px 16px;max-width:none}
+
+footer{padding:32px 0 48px;color:var(--c2);font-size:13px;line-height:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+h1,h2,p,figcaption,.cta{padding-inline:12px}
+.glass p,.err{padding-inline:0}
+.faq details p{padding:0 16px 16px}
+footer .wrap{padding-inline:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<digital-plasma id="bgfx" aria-hidden="true" colors="#d99a12,#f0b92c,#b87a0a,#e8a91e,#c98c10" background="#050100" speed=".45" rings="2" ring-width=".1" iridescence="0" edge-glow=".12" flow=".45" particles=".4" mesh=".04" grain=".04" scale="1.1" quality=".6"></digital-plasma>
+<div class="scrim"></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Vohnyk"><i></i>Vohnyk</a>
+  <div class="links"><a href="#panel">Панель</a><a href="#truba">Труба</a><a href="#keruvannya">Керування</a><a href="#faq">Питання</a></div>
+</div></nav>
+
+<header class="hero3d" id="top">
+  <div class="view" id="room" role="img" aria-label="3D-кімната з ялинкою, де стоїть обрана лампа Вогник"></div>
+  <div class="top"><div class="wrap">
+    <h1>Теплі лампи</h1>
+    <p class="lead">Оберіть лампу й потягніть повзунок, щоб побачити її світло.</p>
+  </div></div>
+  <div class="over"><div class="wrap">
+    <div class="ctrl glass"><input id="lvl" type="range" min="0" max="100" value="50" aria-label="Яскравість обраної лампи"></div>
+    <div class="seg" id="picker" role="group" aria-label="Оберіть лампу">
+      <button type="button" data-lamp="panel-velyka" aria-pressed="true">Панель</button>
+      <button type="button" data-lamp="truba-velyka" aria-pressed="false">Труба</button>
+    </div>
+  </div></div>
+</header>
+
+<section id="lampy"><div class="wrap">
+  <div class="ltabs" role="tablist" aria-label="Лампи">
+    <h2><button role="tab" id="t-panel" aria-controls="panel" aria-selected="true">Панель</button></h2>
+    <h2><button role="tab" id="t-truba" aria-controls="truba" aria-selected="false" tabindex="-1">Труба</button></h2>
+  </div>
+  <div id="panel" role="tabpanel" aria-labelledby="t-panel">
+    <p>Молочний акрил, за яким світло росте знизу одним м'яким горбом, як полум'я багаття. Що вищий рівень, то вище піднімається вогонь. На максимумі світиться вся площина.</p>
+    <img class="shot" src="img/panel.jpg" width="1536" height="1024" alt="Панель Вогника крупним планом: молочний акрил світиться теплим світлом знизу, дерев’яна основа" loading="lazy" decoding="async">
+    <div class="shots2"><img src="img/panel-makro.jpg" width="1024" height="1024" alt="Край панелі макро: акрил світиться теплим світлом у пазу дерев’яної основи" loading="lazy" decoding="async"><img src="img/panel-zboku.jpg" width="1024" height="1024" alt="Панель збоку біля стіни: тонкий профіль, дерев’яна рамка й тепла пляма світла на паркеті" loading="lazy" decoding="async"></div>
+    <div class="feats">
+      <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="16" rx="1.5"/><path d="M7 18.5C8.5 11 15.5 11 17 18.5"/><path d="M3.5 21.5h17"/></svg><p>Молочний акрил розсіює світло без видимих світлодіодів</p></div>
+      <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.4 10.9c.6.4.9 1.1.9 1.8v.3h5v-.3c0-.7.3-1.4.9-1.8A6 6 0 0 0 12 3z"/></svg><p>Тепле біле 3000K</p></div>
+      <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="8" cy="12" rx="4.5" ry="7.5"/><ellipse cx="8" cy="12" rx="1.8" ry="3.2"/><path d="M8 4.5h8.5c2.5 0 4.5 3.4 4.5 7.5s-2 7.5-4.5 7.5H8"/></svg><p>Рамка й основа з дерева</p></div>
+    </div>
+    <div class="sizes">
+      <div class="size glass"><span>Мала</span><b>17 × 32 см</b><span>Живлення USB-C</span></div>
+      <div class="size glass"><span>Велика</span><b>32 × 48 см</b><span>Блок живлення в розетку</span></div>
+    </div>
+  </div>
+  <div id="truba" role="tabpanel" aria-labelledby="t-truba" hidden>
+    <p>Матова трубка, всередині якої світло піднімається знизу вгору. Тягнете повзунок, і лампа наповнюється, як термометр: на третину для нічника, повністю для читання.</p>
+    <img class="shot" src="img/truba.jpg" width="1536" height="1024" alt="Труба Вогника крупним планом: матова трубка світиться знизу на дві третини, дубова основа" loading="lazy" decoding="async">
+    <div class="shots2"><img src="img/truba-makro.jpg" width="1024" height="1024" alt="Труба макро: межа, де тепле світло всередині матової трубки закінчується" loading="lazy" decoding="async"><img src="img/truba-osnova.jpg" width="1024" height="1024" alt="Основа труби зверху: дерев’яний кубик, з якого виходить світна трубка" loading="lazy" decoding="async"></div>
+    <div class="feats">
+      <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="14" rx="1.5"/><path d="M12 10v4.5"/><rect x="6.5" y="16.5" width="11" height="5" rx="1"/></svg><p>Матова трубка Ø3 см, світло рівне з усіх боків</p></div>
+      <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.4 10.9c.6.4.9 1.1.9 1.8v.3h5v-.3c0-.7.3-1.4.9-1.8A6 6 0 0 0 12 3z"/></svg><p>Лише тепле біле 3000K, без кольорових режимів</p></div>
+      <div class="feat glass"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="8" cy="12" rx="4.5" ry="7.5"/><ellipse cx="8" cy="12" rx="1.8" ry="3.2"/><path d="M8 4.5h8.5c2.5 0 4.5 3.4 4.5 7.5s-2 7.5-4.5 7.5H8"/></svg><p>Основа з дерева, кожна трохи інша</p></div>
+    </div>
+    <div class="sizes">
+      <div class="size glass"><span>Мала</span><b>25 см світла</b><span>Живлення USB-C, від зарядки телефона чи павербанка</span></div>
+      <div class="size glass"><span>Велика</span><b>50 см світла</b><span>Блок живлення в розетку, світло Ra 90+</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="keruvannya"><div class="wrap">
+  <h2>Керування з телефона</h2>
+  <p>Лампи працюють на відкритій прошивці WLED. Окремий акаунт чи хмара не потрібні: лампа і телефон спілкуються через вашу домашню мережу Wi-Fi.</p>
+  <div class="steps">
+    <div class="step glass"><b>Підключіть до Wi-Fi</b><p>Один раз, за пару хвилин, з телефона.</p></div>
+    <div class="step glass"><b>Відкрийте WLED</b><p>Безкоштовний застосунок для iPhone і Android або просто браузер.</p></div>
+    <div class="step glass"><b>Налаштуйте світло</b><p>Яскравість, ефект вогню, таймер на ніч, збережені сцени.</p></div>
+  </div>
+  <div class="why">
+    <div class="glass"><b>3000K</b><span>тепле світло, як у звичайної лампочки</span></div>
+    <div class="glass"><b>USB-C</b><span>у малих версіях, без окремого блока живлення</span></div>
+    <div class="glass"><b>Кнопка</b><span>на лампі, щоб вмикати без телефона</span></div>
+    <div class="glass"><b>Дерево</b><span>основа ручної роботи</span></div>
+  </div>
+</div></section>
+
+<section id="zayavka"><div class="wrap split">
+  <div>
+    <h2>Залиште заявку</h2>
+    <p>Зараз ми збираємо перші зразки й рахуємо ціну. Залиште контакт, і ми напишемо, щойно перша партія буде готова. Ті, хто залишить заявку, дізнаються ціну першими.</p>
+    <p class="small">Це не замовлення й не оплата. Контакт використаємо лише для того, щоб написати про Вогник.</p>
+  </div>
+  <div id="formBox">
+    <form id="lead" class="glass" novalidate>
+      <label class="field"><span>Ім'я</span><input type="text" id="name" name="name" autocomplete="given-name" required></label>
+      <label class="field"><span>Як з вами зв'язатися: Telegram, телефон або email</span><input type="text" id="contact" name="contact" autocomplete="off" required></label>
+      <fieldset>
+        <legend>Яка лампа</legend>
+        <div class="pick">
+          <label><input type="radio" id="w-panel" name="want" value="Панель" checked><img src="img/panel.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"><span>Панель</span></label>
+          <label><input type="radio" id="w-truba" name="want" value="Труба"><img src="img/truba.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async"><span>Труба</span></label>
+        </div>
+      </fieldset>
+      <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label class="field"><span>Коментар, якщо хочете (наприклад, для якої кімнати)</span><textarea id="note" name="note"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Хочу таку лампу</button>
+    </form>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+  <h2>Питання</h2>
+  <div class="faq glass">
+  <details><summary>Скільки коштуватиме?</summary><p>Ціну ще рахуємо. Напишемо її всім, хто залишив заявку, до того як відкриємо продаж.</p></details>
+  <details><summary>Чи треба платити зараз?</summary><p>Ні. Заявка нічого не коштує і ні до чого не зобов'язує.</p></details>
+  <details><summary>Коли можна буде купити?</summary><p>Після перших зразків. Точну дату повідомимо тим, хто залишив заявку.</p></details>
+  <details><summary>Чи можна без телефона?</summary><p>Так. На лампі є кнопка, щоб вмикати й вимикати. Телефон потрібен для налаштування яскравості й ефектів.</p></details>
+  <details><summary>Чи є кольорові режими?</summary><p>Ні, і це навмисно. Вогник світить лише теплим білим, щоб у кімнаті було затишно.</p></details>
+  </div>
+</div></section>
+
+<a class="btn frost dock" href="#zayavka">Хочу таку лампу</a>
+<footer><div class="wrap"><span>Вогник · ручна збірка в Україні · 2026</span><a href="#zayavka">Залишити заявку</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+/* Вогник v2: одна 3D-кімната з ялинкою на весь екран (three.js r128). Лампу можна замінити: Труба чи Панель, мала чи велика. */
+function VohnykRoom(THREE){
+  const C = h => new THREE.Color(h).convertSRGBToLinear();
+  const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
+  const vn = (x, y) => { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx*fx*(3-2*fx), v = fy*fy*(3-2*fy);
+    const a = hash(ix, iy), b = hash(ix+1, iy), c = hash(ix, iy+1), d = hash(ix+1, iy+1); return a + (b-a)*u + (c-a)*v + (a-b-c+d)*u*v; };
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i+2), 16));
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t*t*(3-2*t); };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function tex(w, h, fn, rep, lin){
+    const d = new Uint8Array(w * h * 4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+      const c = fn(x, h - 1 - y), i = (y * w + x) * 4;
+      d[i] = cl(c[0], 0, 255); d[i+1] = cl(c[1], 0, 255); d[i+2] = cl(c[2], 0, 255); d[i+3] = c[3] == null ? 255 : cl(c[3], 0, 255);
+    }
+    const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat);
+    t.magFilter = t.minFilter = THREE.LinearFilter;
+    if (!lin) t.encoding = THREE.sRGBEncoding;
+    if (rep){ t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+    t.needsUpdate = true; return t;
+  }
+  const wood = (base, rep = [1, 1]) => { const b = rgb(base); return tex(256, 256, (x, y) => {
+    const g = vn(x * .02, y * .45) * .6 + vn(x * .09, y * 1.4) * .4, s = .8 + .32 * g + .05 * Math.sin(y * .9 + vn(x * .01, y * .04) * 25);
+    return b.map(c => c * s); }, rep); };
+  const plaster = (base, rep) => { const b = rgb(base); return tex(256, 256, (x, y) => { const n = vn(x * .12, y * .12) * .5 + vn(x * .5, y * .5) * .5; return b.map(c => c * (.95 + .07 * n)); }, rep); };
+  const bricks = tex(256, 256, (x, y) => {
+    const row = Math.floor(y / 16), off = row % 2 ? 32 : 0, col = Math.floor((x + off) / 64), bx = (x + off) % 64, by = y % 16;
+    if (bx < 3 || by < 3) return [150, 138, 122].map(c => c * (.9 + .15 * vn(x * .3, y * .3)));
+    const base = [[138, 62, 42], [155, 74, 50], [122, 52, 36], [146, 80, 58]][Math.floor(hash(row, col) * 4)];
+    const n = .82 + .25 * vn(x * .15, y * .4) + .08 * vn(x * .9, y * .9); return base.map(c => c * n);
+  }, [5, 3.2]);
+  /* дубовий паркет: дошки 12 см, різна довжина, зміщені стики */
+  const parquet = tex(512, 512, (x, y) => {
+    const row = Math.floor(x / 32), off = hash(row, 3) * 512, yy = (y + off) % 512, len = 128 + Math.floor(hash(row, 5) * 3) * 64;
+    const pl = Math.floor(yy / len), ly = yy % len, lx = x % 32;
+    if (lx < 1 || ly < 1) return [92, 64, 40];
+    const tone = .86 + .24 * hash(row * 7 + pl, 11), warm = hash(row, pl) * .08;
+    const g = vn(lx * .08 + row * 13, yy * .012) * .55 + vn(lx * .35 + row * 3, yy * .05) * .45, fig = .04 * Math.sin(yy * .05 + vn(row, yy * .01) * 8);
+    const v = tone * (.8 + .32 * g + fig);
+    return [198 * v * (1 + warm), 150 * v, 102 * v * (1 - warm)];
+  }, [9 / 1.6, 7 / 1.6]);
+  const fabric = (base, rep = [6, 6]) => { const b = rgb(base); return tex(128, 128, (x, y) => { const w = ((x >> 1) + (y >> 1)) % 2 ? .95 : 1.04, n = .94 + .1 * vn(x * .3, y * .3); return b.map(c => c * w * n); }, rep); };
+  const knit = (base, rep = [8, 8]) => { const b = rgb(base); return tex(128, 128, (x, y) => { const v = .82 + .24 * Math.abs(Math.sin((x + (y % 16 < 8 ? 4 : 0)) * .4)) * (.9 + .1 * vn(x * .2, y * .2)); return b.map(c => c * v); }, rep); };
+  const painting = tex(256, 320, (x, y) => {
+    const cream = [233, 225, 211], terra = [196, 104, 63], green = [61, 74, 59];
+    const dx = x - 120, dy = y - 118, inC = Math.sqrt(dx*dx + dy*dy) < 62, hill = y > 230 - 46 * Math.sin(Math.PI * x / 256);
+    const c = hill ? green : inC ? terra : cream, n = .95 + .08 * vn(x * .4, y * .4); return c.map(v => v * n); });
+  const print2 = tex(256, 320, (x, y) => { let c = [238, 232, 220]; const h1 = 210 + 30 * Math.sin(x * .03 + 1), h2 = 240 + 22 * Math.sin(x * .05 + 3);
+    if (Math.abs(y - h1) < 1.6 || Math.abs(y - h2) < 1.6) c = [40, 36, 32]; const dx = x - 170, dy = y - 110; if (Math.abs(Math.sqrt(dx*dx + dy*dy) - 34) < 1.6) c = [40, 36, 32];
+    return c.map(v => v * (.96 + .05 * vn(x * .4, y * .4))); });
+  const print3 = tex(256, 256, (x, y) => { let c = [226, 214, 196]; if (x > 40 && x < 150 && y > 50 && y < 210) c = [184, 120, 70]; if (x > 120 && x < 216 && y > 110 && y < 200) c = [74, 84, 70];
+    return c.map(v => v * (.95 + .07 * vn(x * .3, y * .3))); });
+  const ribs = tex(256, 64, (x, y) => { const s = .82 + .18 * Math.abs(Math.sin(x * Math.PI / 8)); return [238, 236, 230].map(c => c * s); });
+  const blind = tex(128, 128, (x, y) => { const s = .85 + .15 * (y % 16 < 1 ? 0 : 1) + .05 * vn(x * .2, y * .2); return [30, 25, 21].map(c => c * s); }, [4, 6]);
+  const endGrain = tex(128, 128, (x, y) => { const dx = x - 64, dy = y - 64, r = Math.sqrt(dx*dx + dy*dy); if (r > 62) return [80, 60, 44];
+    const ring = .8 + .2 * Math.sin(r * .9 + vn(x * .05, y * .05) * 6); return [176, 140, 104].map(c => c * ring); });
+  const bark = tex(64, 128, (x, y) => { const n = vn(x * .2, y * .05) * .6 + vn(x * .8, y * .2) * .4; return [92, 76, 62].map(c => c * (.6 + .7 * n)); }, [2, 1]);
+  /* хвоя: пучок голок уздовж осі гілки, з прозорістю */
+  const needleT = (() => {
+    const S = 128, segs = [];
+    for (let i = 0; i < 46; i++){ const x0 = .04 + .9 * hash(i, 1), side = i % 2 ? 1 : -1, ang = (.45 + .45 * hash(i, 2)) * side, len = .16 + .2 * hash(i, 3);
+      segs.push([x0, .5, x0 + Math.cos(ang) * len, .5 + Math.sin(ang) * len, i]); }
+    return tex(S, S, (px, py) => {
+      const x = px / S, y = 1 - py / S; let a = 0, tone = 0;
+      if (Math.abs(y - .5) < .012 && x > .02) { a = 1; tone = -1; }
+      for (const [x0, y0, x1, y1, i] of segs){ const vx = x1 - x0, vy = y1 - y0, t = cl(((x - x0) * vx + (y - y0) * vy) / (vx*vx + vy*vy)), dx = x0 + vx * t - x, dy = y0 + vy * t - y;
+        if (dx*dx + dy*dy < .00008){ a = 1; tone = hash(i, 9); break; } }
+      if (!a) return [0, 0, 0, 0];
+      if (tone < 0) return [70, 58, 40, 255];
+      const g = .7 + .5 * tone; return [38 * g, 70 * g, 44 * g, 255];
+    }, null, false);
+  })();
+  const glowT = tex(64, 64, (x, y) => { const dx = (x - 31.5) / 32, dy = (y - 31.5) / 32, r = Math.sqrt(dx*dx + dy*dy), a = Math.max(0, 1 - r); return [255, 255, 255, 255 * a * a]; }, null, true);
+
+  const M = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: C(color), roughness: .8, metalness: 0 }, o));
+  const T = (map, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: 0xffffff, map, roughness: .8, metalness: 0 }, o));
+  const add = (g, geo, mat, x, y, z, cast = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; g.add(m); return m; };
+  const box = (g, w, h, d, mat, x, y, z, cast) => add(g, new THREE.BoxGeometry(w, h, d), mat, x, y, z, cast);
+  function rgeo(w, h, d, r){
+    r = Math.min(r, w / 2 - .002, h / 2 - .002, d / 2 - .002);
+    const W = w - 2 * r, H = h - 2 * r, q = Math.min(r * .6, W / 2 - .001, H / 2 - .001), s = new THREE.Shape();
+    s.moveTo(-W/2 + q, -H/2); s.lineTo(W/2 - q, -H/2); s.quadraticCurveTo(W/2, -H/2, W/2, -H/2 + q); s.lineTo(W/2, H/2 - q); s.quadraticCurveTo(W/2, H/2, W/2 - q, H/2);
+    s.lineTo(-W/2 + q, H/2); s.quadraticCurveTo(-W/2, H/2, -W/2, H/2 - q); s.lineTo(-W/2, -H/2 + q); s.quadraticCurveTo(-W/2, -H/2, -W/2 + q, -H/2);
+    const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(.001, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 4, curveSegments: 6 });
+    g.center(); return g;
+  }
+  const rbox = (g, w, h, d, r, mat, x, y, z, cast) => add(g, rgeo(w, h, d, r), mat, x, y, z, cast);
+  const cyl = (g, rt, rb, h, mat, x, y, z, cast = true, seg = 32) => add(g, new THREE.CylinderGeometry(rt, rb, h, seg), mat, x, y, z, cast);
+  const lathe = (pts, seg = 32) => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg);
+  const brass = M('#c9a46a', { metalness: .85, roughness: .3 });
+  /* набір прямокутників в одній геометрії */
+  function quads(list){
+    const pos = [], nor = [], uv = [], idx = [];
+    for (const [c, ax, ay, w, h] of list){
+      const n = new THREE.Vector3().crossVectors(ax, ay).normalize(), b = pos.length / 3;
+      for (const [sx, sy, u, v] of [[-.5, -.5, 0, 0], [.5, -.5, 1, 0], [.5, .5, 1, 1], [-.5, .5, 0, 1]]){
+        const p = c.clone().addScaledVector(ax, sx * w).addScaledVector(ay, sy * h); pos.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); uv.push(u, v); }
+      idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+  }
+
+  const s = new THREE.Scene();
+  /* кімната */
+  const BW = -1.35, RW = 2.7;
+  const wallT = T(plaster('#ecebe6', [5, 3]), { roughness: .95 });
+  add(s, new THREE.PlaneGeometry(RW - BW, 3.0), wallT, (RW + BW) / 2, 1.5, -.6, false);
+  add(s, new THREE.PlaneGeometry(6, 3.0), T(bricks, { roughness: .9 }), BW, 1.5, 2.4, false).rotation.y = Math.PI / 2;
+  add(s, new THREE.PlaneGeometry(6, 3.0), wallT, RW, 1.5, 2.4, false).rotation.y = -Math.PI / 2;
+  const fl = add(s, new THREE.PlaneGeometry(9, 7), T(parquet, { roughness: .38 }), .6, 0, 2.9, false); fl.rotation.x = -Math.PI / 2;
+  const ce = add(s, new THREE.PlaneGeometry(9, 7), M('#e2dbd0', { roughness: .95 }), .6, 3.0, 2.9, false); ce.rotation.x = Math.PI / 2;
+  box(s, RW - BW, .07, .015, M('#ece6dc', { roughness: .5 }), (RW + BW) / 2, .035, -.592, false);
+  /* темна рама на цегляній стіні */
+  box(s, .03, .75, 1.1, M('#15110e', { roughness: .4 }), BW + .02, 1.85, .1, false);
+  /* біла стіна з кількома картинами */
+  const frameM = M('#1c1713', { roughness: .45 }), oakF = T(wood('#b08457'), { roughness: .5 });
+  for (const [w, h, x, y, map, fm] of [[.62, .8, .42, 1.58, painting, frameM], [.4, .5, 1.12, 1.78, print2, oakF], [.4, .4, 1.12, 1.22, print3, frameM]]){
+    rbox(s, w + .04, h + .04, .03, .004, fm, x, y, -.582);
+    add(s, new THREE.PlaneGeometry(w - .04, h - .04), T(map, { roughness: .9 }), x, y, -.5655, false);
+  }
+  /* стеля: точкові світильники й гірлянда з червоних кружечків */
+  for (const [x, z] of [[-.6, .2], [.9, .1], [.2, 1.3], [1.6, 1.4]]){ box(s, .12, .005, .12, M('#151210', { roughness: .4 }), x, 2.995, z, false); cyl(s, .03, .03, .006, M('#2a2622'), x, 2.99, z, false); }
+  const dotM = M('#b3201e', { roughness: .85, side: THREE.DoubleSide });
+  for (const [a, b, sag] of [[V(-1.3, 2.99, .5), V(1.0, 2.99, -.55), .32], [V(.1, 2.99, 1.6), V(2.6, 2.99, -.2), .28]]){
+    const n = 22; for (let i = 1; i < n; i++){ const t = i / n, p = a.clone().lerp(b, t); p.y -= sag * 4 * t * (1 - t);
+      const d = add(s, new THREE.CircleGeometry(.038, 20), dotM, p.x, p.y, p.z, false); d.rotation.y = hash(i, sag * 10) * 3.1; }
+  }
+  /* диван з пледом на передньому плані */
+  const sofaT = T(fabric('#3a3532'), { roughness: 1 });
+  rbox(s, .5, .62, 1.6, .08, sofaT, -1.1, .31, 2.2);
+  const throwM = T(knit('#5f6a58', [5, 5]), { roughness: 1 });
+  rbox(s, .56, .06, .7, .025, throwM, -1.1, .64, 2.0); rbox(s, .05, .45, .7, .02, throwM, -.84, .42, 2.0);
+  /* ялинка на зрізі дерева */
+  const tree = new THREE.Group(); tree.position.set(-.55, 0, -.05); s.add(tree);
+  add(tree, new THREE.CylinderGeometry(.21, .23, .09, 40), [T(bark), T(endGrain, { roughness: .7 }), T(endGrain)], 0, .045, 0);
+  cyl(tree, .008, .03, 1.85, T(bark, { roughness: 1 }), 0, 1.0, 0);
+  const tufts = [], twigs = [], tips = [];
+  let k = 0;
+  for (let y = .4; y < 1.86; y += .07){
+    const f = (y - .42) / 1.44, n = 6 + Math.round(4 * (1 - f)), len = .6 * (1 - f * .85) + .06;
+    for (let j = 0; j < n; j++, k++){
+      const a = j / n * 6.283 + y * 7.3 + hash(k, 1) * .7, up = .18 + .25 * f + .12 * hash(k, 2), L = len * (.75 + .45 * hash(k, 3));
+      const D = V(Math.cos(a), up, Math.sin(a)).normalize(), S = V(0, y, 0);
+      const side = new THREE.Vector3().crossVectors(D, V(0, 1, 0)).normalize(), lift = new THREE.Vector3().crossVectors(side, D).normalize();
+      twigs.push([S.clone().addScaledVector(D, L / 2), D, side, L, .012]);
+      for (let t = .22; t <= 1.0; t += .14){
+        const droop = -.06 * t * t, c = S.clone().addScaledVector(D, L * t); c.y += droop;
+        const w = .24 * (1 - t * .35) * (.7 + .5 * (1 - f)), h = w * .8;
+        const diag = side.clone().add(lift).normalize(), diag2 = side.clone().sub(lift).normalize();
+        tufts.push([c, D, side, w, h], [c, D, lift, w, h * .8], [c, D, diag, w * .9, h * .8], [c, D, diag2, w * .9, h * .8]);
+        if (t > .3 && t < .9) for (const sgn of [-1, 1]){ const D2 = D.clone().addScaledVector(side, sgn * .9).normalize(), c2 = c.clone().addScaledVector(D2, w * .35), side2 = new THREE.Vector3().crossVectors(D2, V(0, 1, 0)).normalize();
+          tufts.push([c2, D2, side2, w * .75, h * .75]); }
+      }
+      tips.push(S.clone().addScaledVector(D, L * .92));
+    }
+  }
+  for (let t = 0; t < 6; t++){ const c = V(0, 1.86 + t * .035, 0), a = t * 1.1; tufts.push([c, V(0, 1, 0), V(Math.cos(a), 0, Math.sin(a)), .16, .12]); }
+  const needleM = new THREE.MeshStandardMaterial({ map: needleT, alphaTest: .5, side: THREE.DoubleSide, roughness: .85 });
+  const tm = add(tree, quads(tufts), needleM, 0, 0, 0); tm.customDistanceMaterial = new THREE.MeshDistanceMaterial({ map: needleT, alphaTest: .5 });
+  add(tree, quads(twigs), M('#4a3a2c', { side: THREE.DoubleSide, roughness: 1 }), 0, 0, 0);
+  const sphG = new THREE.SphereGeometry(1, 16, 12);
+  const glassMats = [['#eef1f4', 0], ['#e6d2a8', 0], ['#cfd8de', 0]].map(([c]) => new THREE.MeshPhysicalMaterial({ color: C(c), metalness: .6, roughness: .06, clearcoat: 1, clearcoatRoughness: .05, reflectivity: 1 }));
+  const glass = glassMats.map(m => new THREE.InstancedMesh(sphG, m, 40)), gi = [0, 0, 0];
+  const bulbs = new THREE.InstancedMesh(sphG, new THREE.MeshBasicMaterial({ color: C('#f1f4ff'), toneMapped: false }), 140);
+  const o3 = new THREE.Object3D(); let li = 0;
+  const putBall = (p, i) => { const k = i % 3; if (gi[k] >= 40) return; o3.position.copy(p); o3.scale.setScalar(.02 + .016 * hash(i, 6)); o3.updateMatrix(); glass[k].setMatrixAt(gi[k]++, o3.matrix); };
+  tips.forEach((p, i) => { if (hash(i, 5) > .3){ const q = p.clone(); q.y -= .035; putBall(q, i); } });
+  for (let i = 0; i < 70; i++){ const t = tufts[Math.floor(hash(i, 13) * tufts.length)][0]; if (t.y < .45) continue; const r = Math.hypot(t.x, t.z) || 1; putBall(V(t.x * (1 + .05 / r), t.y - .03, t.z * (1 + .05 / r)), i + 200); }
+  for (let i = 0; i < 140; i++){ const t = tufts[Math.floor(hash(i, 8) * tufts.length)], c = t[0]; o3.position.set(c.x * 1.04, c.y, c.z * 1.04); o3.scale.setScalar(.008); o3.updateMatrix(); bulbs.setMatrixAt(li++, o3.matrix); }
+  glass.forEach((g, k) => { g.count = gi[k]; g.castShadow = true; tree.add(g); }); tree.add(bulbs);
+  const treeLight = new THREE.PointLight(C('#e6ecff'), .22, 2.6, 2); treeLight.position.set(.1, 1.1, .35); tree.add(treeLight);
+  /* подарунки під ялинкою */
+  const ribbonM = M('#c9a04a', { metalness: .55, roughness: .35 });
+  for (const [w, h, d, c, x, z, ry] of [[.34, .24, .28, '#7a1e1e', .28, .26, .3], [.26, .2, .26, '#2f4a3a', -.12, .36, -.2], [.22, .3, .22, '#c9b8a0', .02, .52, .5], [.4, .14, .3, '#a07a52', .42, -.06, -.4], [.24, .18, .2, '#e9e2d4', -.38, .18, .9], [.18, .14, .18, '#7a1e1e', -.22, .6, .2]]){
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; tree.add(g);
+    rbox(g, w, h, d, .008, M(c, { roughness: .65 }), 0, h / 2, 0);
+    box(g, w + .004, h + .004, .025, ribbonM, 0, h / 2, 0, false); box(g, .025, h + .004, d + .004, ribbonM, 0, h / 2, 0, false);
+    for (const a of [.7, -.7]){ const b = add(g, new THREE.TorusGeometry(.035, .009, 8, 20), ribbonM, 0, h + .025, 0, false); b.rotation.set(Math.PI / 2 - .4, a, 0); }
+  }
+  /* лампа стоїть на підлозі */
+  const tableX = .62, tableZ = .3, TY = 0;
+
+  /* лампи */
+  const woodL = T(wood('#a2724a'), { roughness: .55 });
+  const FW = 64, FH = 96, fd = new Uint8Array(FW * FH * 4);
+  const fire = new THREE.DataTexture(fd, FW, FH, THREE.RGBAFormat); fire.magFilter = fire.minFilter = THREE.LinearFilter; fire.encoding = THREE.sRGBEncoding;
+  const lamps = {};
+  for (const [id, H] of [['truba-mala', .25], ['truba-velyka', .5]]){
+    const g = new THREE.Group(); g.position.set(tableX, TY, tableZ); s.add(g);
+    const bw = H < .3 ? .09 : .12;
+    rbox(g, bw, .05, bw, .008, woodL, 0, .025, 0);
+    const tube = cyl(g, .03, .03, H, M('#ece6dc', { roughness: .3, transparent: true, opacity: .9 }), 0, .05 + H / 2, 0, false); tube.receiveShadow = false;
+    cyl(g, .031, .031, .006, M('#d8d2c8', { roughness: .4 }), 0, .05 + H + .003, 0, false);
+    const litM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false,
+      uniforms: { edge: { value: 0 }, soft: { value: .14 * H } },
+      vertexShader: 'varying float vy; void main(){ vy = position.y + ' + (H / 2).toFixed(4) + '; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform float edge; uniform float soft; varying float vy; void main(){ float a = 1.0 - smoothstep(edge - soft * .55, edge + soft * .45, vy); vec3 c = vec3(1.0, .945, .84); gl_FragColor = vec4(c, a); }' });
+    const lit = cyl(g, .0305, .0305, H, litM, 0, .05 + H / 2, 0, false); lit.receiveShadow = false;
+    lamps[id] = { g, kind: 'tube', H, lit };
+  }
+  for (const [id, W, H] of [['panel-mala', .167, .317], ['panel-velyka', .32, .48]]){
+    const g = new THREE.Group(); g.position.set(tableX, TY, tableZ); s.add(g);
+    rbox(g, W + .06, .04, .12, .008, woodL, 0, .02, 0);
+    rbox(g, W + .014, H + .014, .02, .004, M('#2b2119', { roughness: .6 }), 0, .04 + H / 2, -.012, false);
+    add(g, new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: fire, toneMapped: false }), 0, .04 + H / 2, .0005, false);
+    lamps[id] = { g, kind: 'panel', W, H };
+  }
+
+  /* світло */
+  s.add(new THREE.HemisphereLight(C('#7c89a8'), C('#1b130d'), .06));
+  const amb = new THREE.AmbientLight(C('#ffb46b'), 0); s.add(amb);
+  const keys = [];
+  for (let i = 0; i < 4; i++){ const kk = new THREE.PointLight(C('#ffb46b'), 0, 9, 2); kk.castShadow = true; kk.shadow.mapSize.set(512, 512); kk.shadow.camera.near = .03; kk.shadow.bias = -.004; s.add(kk); keys.push(kk); }
+  const fill = new THREE.PointLight(C('#ffb46b'), 0, 2.4, 2); s.add(fill);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: C('#ffb767'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); s.add(glow);
+
+  const cam = new THREE.PerspectiveCamera(42, 4 / 3, .05, 30);
+  const base = { fov: 44, pos: [.2, .42, 2.45] }, look = [.38, .26, -.6], tall = { pos: [.56, .34, 1.78], look: [.6, .14, -.6] };
+  const hf = 2 * Math.atan(Math.tan(base.fov * Math.PI / 360) * (4 / 3));
+  function fit(aspect){
+    const v = 2 * Math.atan(Math.tan(hf / 2) / aspect) * 180 / Math.PI;
+    cam.fov = cl(v, 36, 76); cam.aspect = aspect;
+    const k = aspect < 1 ? Math.min(1, (1 - aspect) / .55) : 0, L = (a, b) => a + (b - a) * k;
+    cam.position.set(L(base.pos[0], tall.pos[0]), L(base.pos[1], tall.pos[1]), L(base.pos[2], tall.pos[2]));
+    cam.lookAt(L(look[0], tall.look[0]), L(look[1], tall.look[1]), L(look[2], tall.look[2]));
+    cam.updateProjectionMatrix();
+  }
+  fit(4 / 3);
+
+  let cur = 'truba-velyka', level = .7, t = 0, last = '';
+  function apply(){
+    const L = lamps[cur], X = tableX, Z = tableZ;
+    for (const id in lamps) lamps[id].g.visible = id === cur;
+    if (L.kind === 'tube'){
+      const lh = Math.max(.001, level * (L.H - .004)), y0 = TY + .05;
+      L.lit.material.uniforms.edge.value = lh; L.lit.visible = level > .002;
+      const fr = [.15, .4, .65, .9], jx = [-.025, .02, -.02, .025], sz = L.H / .5;
+      keys.forEach((kk, i) => { kk.position.set(X + jx[i], y0 + lh * fr[i], Z + .04 + (i % 2) * .02); kk.intensity = .3 * level * (.55 + .45 * sz); });
+      fill.position.set(X, y0 + lh * .15, Z + .16); fill.intensity = .55 * level;
+      amb.intensity = .1 * level * (.6 + .4 * sz);
+      glow.position.set(X, y0 + lh / 2, Z + .02); glow.scale.set(.42, lh + .32, 1); glow.material.opacity = .85 * Math.min(1, level * 2);
+    } else {
+      for (let y = 0; y < FH; y++){ const vb = (y + .5) / FH;
+        for (let x = 0; x < FW; x++){
+          const u = (x + .5) / FW, sn = Math.sin(Math.PI * u), flk = .025 * Math.sin(t * 3 + u * 11);
+          const h = cl(level * 2 - (1 - sn) + flk), a = ss(vb - .16, vb + .08, h), i = (y * FW + x) * 4, dim = 26 + 70 * Math.min(1, level * 1.4);
+          fd[i] = dim + (255 - dim) * a; fd[i+1] = dim * .9 + (205 + 45 * vb - dim * .9) * a; fd[i+2] = dim * .78 + (140 + 80 * vb - dim * .78) * a; fd[i+3] = 255;
+        } }
+      fire.needsUpdate = true;
+      const sz = L.H / .48, PY = TY + .04, cy = PY + L.H * Math.min(1, level) * .45, on = Math.min(1, level * 3);
+      keys.forEach((kk, i) => { kk.position.set(X + (i - 1.5) * L.W * .3, cy + (i % 2 ? .03 : -.02), Z + .12); kk.intensity = .3 * level * (.5 + .5 * sz); });
+      fill.position.set(X, PY + .03, Z + .1); fill.intensity = .7 * on * (.6 + .4 * sz);
+      amb.intensity = .08 * level * (.6 + .4 * sz);
+      glow.position.set(X, cy, Z + .02); glow.scale.set(L.W * 2.3, .25 + level * L.H * 1.2, 1); glow.material.opacity = .7 * level;
+    }
+    const sig = cur + ':' + Math.round(level * 40); const ch = sig !== last; last = sig; return ch;
+  }
+  function setLamp(id){ if (lamps[id]) cur = id; return apply(); }
+  function set(l, time){ level = l; if (time != null) t = time; return apply(); }
+  apply();
+  function initEnv(renderer){
+    const env = tex(128, 64, (x, y) => { const v = y / 64, warm = [255 * (.25 + .5 * v), 190 * (.25 + .45 * v), 120 * (.2 + .4 * v)];
+      const spot = Math.exp(-(((x - 80) / 6) ** 2 + ((y - 30) / 5) ** 2)) * 4 + Math.exp(-(((x - 20) / 10) ** 2 + ((y - 40) / 6) ** 2)) * 1.5; return warm.map(c => c + 255 * spot); });
+    env.mapping = THREE.EquirectangularReflectionMapping;
+    const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromEquirectangular(env);
+    glassMats.forEach(m => { m.envMap = rt.texture; m.envMapIntensity = .9; m.needsUpdate = true; }); pm.dispose();
+  }
+  return { scene: s, camera: cam, fit, set, setLamp, initEnv, get lamp(){ return cur; }, get kind(){ return lamps[cur].kind; } };
+}
+
+</script>
+<script>
+/*! digital-plasma.js — WebGL wave gradient web component (Digital plasma). No dependencies. */
+(() => {
+  if (customElements.get('digital-plasma')) return;
+  const ATTR = ['colors','background','speed','rings','ring-width','iridescence','edge-glow','flow','particles','mesh','grain','scale','quality','seed'];
+  const DEF = {colors:'#3a1cff,#1e8bff,#ff3d7f,#ff8a2b,#ffd49a',background:'#111116',speed:1,rings:3,'ring-width':.16,iridescence:.7,'edge-glow':.6,flow:.5,particles:.5,mesh:0,grain:.05,scale:1,quality:1,seed:0};
+  const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;
+varying vec2 v;uniform vec2 R;uniform float T,RG,RW,IR,EG,FL,PT,MS,GR,SC,SD;uniform vec3 C[5];uniform vec3 BG;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+17.1;a*=.5;}return s;}
+vec3 pal(float t){t=fract(t)*5.;vec3 c=mix(C[0],C[1],clamp(t,0.,1.));c=mix(c,C[2],clamp(t-1.,0.,1.));c=mix(c,C[3],clamp(t-2.,0.,1.));c=mix(c,C[4],clamp(t-3.,0.,1.));return mix(c,C[0],clamp(t-4.,0.,1.));}
+void main(){
+ float a=R.x/R.y;vec2 p=v-.5;p.x*=a;float t=T+SD*37.;
+ vec2 w=vec2(fb(p*1.6+t*.05),fb(p*1.6-t*.04+7.3))-.5;
+ vec2 q=p*.85*SC+w*1.1;
+ float m=fb(q+vec2(t*.07,-t*.05))*1.2+fb(q*1.3+vec2(-t*.05,t*.06)+3.)*.7;
+ vec3 col=mix(BG,pal(m+t*.015),MS);
+ vec2 c=vec2(.22*sin(t*.17),-.72);
+ float d0=length((p-c)*vec2(1.,1.08))+w.x*.35*SC;
+ float rm=0.;
+ for(int i=0;i<5;i++){
+  float fi=float(i);if(fi>=RG)break;
+  float r=fract(t*.075+fi/RG)*2.;
+  float d=d0-r;float wd=RW*(.55+.5*r);
+  float fd=smoothstep(.1,.5,r)*(1.-smoothstep(1.3,2.,r));
+  float b=exp(-(d*d)/(wd*wd));
+  vec3 ir=.5+.5*cos(6.2831*(d/wd*.32+fi*.21+vec3(0.,.33,.67)));
+  vec3 cc=mix(pal(d/wd*.12+fi*.27+t*.02),ir*1.1,IR*.6);
+  float wake=smoothstep(0.,-.5,d)*smoothstep(-1.,-.25,d)*.14;
+  col+=cc*(b+wake*(1.-MS*.7))*fd*(1.-MS*.45);
+  col*=1.-smoothstep(-.02,-.7,d)*smoothstep(-1.6,-.6,d)*.25*fd*(1.-MS);
+  rm=max(rm,b*fd);
+ }
+ vec2 e=min(v,1.-v);e.x*=a;float ed=min(e.x,e.y);
+ float en=fb(v*vec2(3.,2.)+vec2(t*.12,-t*.08));
+ col+=pal(v.x*.45-v.y*.35+t*.04+en*.6)*exp(-ed/(.02+.06*en))*EG*.9;
+ float sc=max(.075+.045*sin(v.x*a*9.+t*1.1)+.03*sin(v.x*a*17.-t*1.7)+.05*en,.02);
+ col+=pal(v.x*.6+t*.05+.5)*smoothstep(sc,0.,v.y)*FL*.9;
+ vec2 g=v*vec2(a,1.)*55.;vec2 id=floor(g),f=fract(g)-.5;float k=h(id+SD);
+ vec2 o=vec2(h(id+1.7),h(id+5.3))-.5;float sd=length(f-o*.7);
+ float s=smoothstep(.13,0.,sd)*step(1.-.4*PT,k)*(.45+.55*sin(t*3.+k*60.));
+ col+=s*(.12+1.6*rm)*mix(vec3(1.),pal(k),.55)*PT;
+ col+=(h(v*R+fract(T)*91.)-.5)*GR;
+ col=max(col,0.);vec3 hi=.72+.28*(1.-exp(-(col-.72)/.28));col=mix(col,hi,step(.72,col));
+ gl_FragColor=vec4(col,1.);
+}`;
+  const hex = s => { s=(s||'').trim().replace('#',''); if(s.length===3) s=s.replace(/./g,'$&$&'); const n=parseInt(s,16)||0; return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]; };
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  class IG extends HTMLElement {
+    static get observedAttributes(){ return ATTR; }
+    constructor(){ super(); const r=this.attachShadow({mode:'open'});
+      r.innerHTML='<style>:host{display:block;position:relative;overflow:hidden;isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;border-radius:inherit}</style><canvas part="canvas"></canvas><slot></slot>';
+      this.cv=r.querySelector('canvas'); this.t=0; this.run=false; this.vis=true; this.user=true; }
+    get(k){ const a=this.getAttribute(k); return a==null?DEF[k]:(k==='colors'||k==='background'?a:parseFloat(a)); }
+    connectedCallback(){ if(!this.gl) this.init(); this.ro=new ResizeObserver(()=>this.size()); this.ro.observe(this);
+      this.io=new IntersectionObserver(e=>{this.vis=e[0].isIntersecting;this.sync();}); this.io.observe(this); this.size(); this.sync(); }
+    disconnectedCallback(){ this.ro&&this.ro.disconnect(); this.io&&this.io.disconnect(); this.stop(); }
+    attributeChangedCallback(){ if(this.gl){ this.uni(); if(!this.run) this.draw(); } }
+    pause(){ this.user=false; this.sync(); } play(){ this.user=true; this.sync(); }
+    init(){ const gl=this.cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+      if(!gl){ const c=this.get('colors').split(','); this.style.background='linear-gradient(135deg,'+c.join(',')+')'; return; }
+      this.gl=gl; const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;};
+      const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      const l=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+      this.u={}; ['R','T','RG','RW','IR','EG','FL','PT','MS','GR','SC','SD','C','BG'].forEach(k=>this.u[k]=gl.getUniformLocation(pr,k));
+      this.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();this.stop();this.gl=null;});
+      this.cv.addEventListener('webglcontextrestored',()=>{this.init();this.size();this.sync();});
+      this.uni(); }
+    uni(){ const gl=this.gl,u=this.u; if(!gl) return; const c=this.get('colors').split(',').map(hex); while(c.length<5) c.push(c[c.length-1]||[1,1,1]);
+      gl.uniform3fv(u.C,new Float32Array(c.slice(0,5).flat())); gl.uniform3fv(u.BG,hex(this.get('background')));
+      [['RG','rings'],['RW','ring-width'],['IR','iridescence'],['EG','edge-glow'],['FL','flow'],['PT','particles'],['MS','mesh'],['GR','grain'],['SC','scale'],['SD','seed']].forEach(([a,b])=>gl.uniform1f(u[a],this.get(b)));
+      this.sp=this.get('speed'); }
+    size(){ if(!this.gl) return; const q=Math.min(Math.max(this.get('quality'),.25),1), d=Math.min(devicePixelRatio||1,1.5)*q;
+      const w=Math.max(1,Math.round(this.clientWidth*d)), h=Math.max(1,Math.round(this.clientHeight*d));
+      if(this.cv.width!==w||this.cv.height!==h){ this.cv.width=w; this.cv.height=h; this.gl.viewport(0,0,w,h); } this.draw(); }
+    draw(){ const gl=this.gl; if(!gl) return; gl.uniform2f(this.u.R,this.cv.width,this.cv.height); gl.uniform1f(this.u.T,this.t); gl.drawArrays(gl.TRIANGLES,0,3); }
+    sync(){ (this.user&&this.vis&&!RM.matches)?this.start():this.stop(); }
+    start(){ if(this.run||!this.gl) return; this.run=true; let last=performance.now();
+      const f=now=>{ if(!this.run) return; this.t+=Math.min(now-last,50)/1000*this.sp; last=now; this.draw(); this.raf=requestAnimationFrame(f); };
+      this.raf=requestAnimationFrame(f); }
+    stop(){ this.run=false; cancelAnimationFrame(this.raf); }
+  }
+  customElements.define('digital-plasma', IG);
+})();
+</script>
+<script>
+{
+  /* Куди надсилати заявки: вставте адресу (наприклад, Google Apps Script web app). Поки порожньо, заявка лише показує подяку. */
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbziX2ipVnT7jEbPtqnkExh7HIAMFmz1v1OQ8wolwfu3vWZV1pWZdtdeMSvZOvyueZEz/exec';
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* висота першого екрана = реальна видима висота екрана пристрою */
+  let vw0 = 0;
+  const setVH = () => { if (innerWidth === vw0) return; vw0 = innerWidth; document.documentElement.style.setProperty('--vh', innerHeight + 'px'); };
+  setVH(); addEventListener('resize', setVH); addEventListener('orientationchange', () => { vw0 = 0; setTimeout(setVH, 150); });
+  /* 3D-кімната (three.js) на весь перший екран, з вибором лампи */
+  const roomView = document.querySelector('#room'), lvl = $('lvl'), picker = $('picker');
+  let R = null, r3 = null;
+  /* повзунок посередині = вогонь на рівні 40%: м'яка крива */
+  const lv = () => Math.pow(+lvl.value / 100, 1.32);
+  try {
+    if (window.THREE){
+      R = VohnykRoom(THREE);
+      r3 = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
+      r3.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+      r3.shadowMap.enabled = true; r3.shadowMap.type = THREE.PCFSoftShadowMap; r3.shadowMap.autoUpdate = false; r3.shadowMap.needsUpdate = true;
+      r3.outputEncoding = THREE.sRGBEncoding; r3.toneMapping = THREE.ACESFilmicToneMapping; r3.toneMappingExposure = 1.15;
+      r3.domElement.className = 'gl'; roomView.prepend(r3.domElement);
+    }
+  } catch (e) { console.error(e); R = null; }
+  if (R){
+    const draw = moved => { if (moved) r3.shadowMap.needsUpdate = true; r3.render(R.scene, R.camera); };
+    new ResizeObserver(() => { const w = roomView.clientWidth, h = roomView.clientHeight; if (!w || !h) return;
+      r3.setSize(w, h, false); R.fit(w / h); draw(false); }).observe(roomView);
+    let t = 0, last = 0, vis = true, raf = 0;
+    const loop = now => { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
+      draw(R.set(lv(), t)); raf = (vis && R.kind === 'panel' && !reduce) ? requestAnimationFrame(loop) : 0; };
+    const kick = () => { if (!raf && vis && R.kind === 'panel' && !reduce){ last = performance.now(); raf = requestAnimationFrame(loop); } };
+    lvl.addEventListener('input', () => draw(R.set(lv())));
+    picker.addEventListener('click', e => { const b = e.target.closest('button[data-lamp]'); if (!b) return;
+      for (const x of picker.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
+      draw(R.setLamp(b.dataset.lamp)); kick(); });
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; kick(); }).observe(roomView);
+    try { R.initEnv(r3); } catch (e) { console.warn(e); }
+    R.setLamp(picker.querySelector('[aria-pressed=true]').dataset.lamp);
+    draw(R.set(lv())); kick();
+  }
+
+
+  /* Таби «Панель / Труба» у блоці про лампи */
+  const ltabs = [...document.querySelectorAll('.ltabs [role=tab]')];
+  const showTab = (id, focus) => { for (const t of ltabs){ const on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; if (on && focus) t.focus(); } };
+  ltabs.forEach((t, i) => { t.addEventListener('click', () => showTab(t.getAttribute('aria-controls')));
+    t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); showTab(ltabs[(i + 1) % ltabs.length].getAttribute('aria-controls'), true); } }); });
+  for (const a of document.querySelectorAll('a[href="#panel"],a[href="#truba"]')) a.addEventListener('click', e => { e.preventDefault(); const id = a.getAttribute('href').slice(1); showTab(id); document.getElementById('lampy').scrollIntoView({ behavior: 'smooth' }); });
+  if (location.hash === '#truba') showTab('truba');
+  picker.addEventListener('click', e => { const b = e.target.closest('button[data-lamp]'); if (b){ const w = document.getElementById(b.dataset.lamp.startsWith('truba') ? 'w-truba' : 'w-panel'); if (w) w.checked = true; } if (b) showTab(b.dataset.lamp.startsWith('truba') ? 'truba' : 'panel'); });
+
+
+  /* Липка кнопка ховається, коли видно форму заявки або все, що нижче */
+  const dock = document.querySelector('.btn.dock'), zay = $('zayavka');
+  if (dock && zay){ const upd = () => { const r = zay.getBoundingClientRect(); dock.classList.toggle('away', r.top < innerHeight - 40); };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); }
+
+  /* Заявка */
+  const f = $('lead'), err = $('err');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = {
+      name: $('name').value.trim(),
+      contact: $('contact').value.trim(),
+      want: (f.querySelector('input[name=want]:checked') || {}).value || '',
+      note: $('note').value.trim(),
+      website: $('website').value,
+      page: location.href, at: new Date().toString()
+    };
+    if (!data.name || !data.contact){ err.textContent = 'Вкажіть, будь ласка, ім\'я і контакт.'; return; }
+    err.textContent = '';
+    if (ENDPOINT){
+      try { await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: new URLSearchParams(data)}); }
+      catch(_) { err.textContent = 'Не вдалося надіслати. Спробуйте ще раз трохи пізніше.'; return; }
+    }
+    f.reset();
+    $('formBox').innerHTML = '<div class="done glass"><h3>Дякуємо!</h3><p>Ми напишемо вам, щойно перша партія Вогника буде готова.</p></div>';
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
