@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0805">
+<title>Vohnyk — заявки</title>
+<link rel="icon" href="data:,">
+<!--
+  Тут немає жодних заявок. Сторінка бере їх зі скрипта таблиці після входу через Google,
+  а скрипт віддає їх лише власникові таблиці.
+-->
+<style>
+html,body{margin:0;background:#0e0805}
+
+.vk{--c1:#E6EBF0;--c2:#A0A5AA;--c3:#787D82;--line:rgba(255,255,255,.12);--mustard:#E8A91E;
+  font-family:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--c1);
+  background:radial-gradient(80% 360px at 50% 0,#3a2312,rgba(14,8,5,0) 70%),#0e0805;min-height:100vh;padding:16px 12px 48px;letter-spacing:-.011em}
+.vk *{box-sizing:border-box}
+.vk-wrap{max-width:760px;margin:0 auto;display:grid;gap:8px}
+.vk-logo{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700;font-size:20px;line-height:28px;letter-spacing:-.0225em;height:48px}
+.vk-logo i{width:12px;height:18px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3d0,var(--mustard) 60%,#b87a0a);box-shadow:0 0 14px var(--mustard)}
+.vk h1{margin:16px 0 0;padding-inline:12px;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.021em}
+.vk-lead{margin:0 0 8px;padding-inline:12px;color:var(--c2);font-size:16px;line-height:24px}
+.vk-lead b{color:var(--c1);font-weight:600;font-variant-numeric:tabular-nums}
+.vk-card{background:rgba(255,255,255,.045);border-radius:24px;box-shadow:inset 0 0 0 .5px var(--line);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2)}
+.vk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vk-stat{padding:16px;min-height:96px}
+.vk-stat span{display:block;color:var(--c2);font-size:14px;line-height:20px}
+.vk-stat b{display:block;margin-top:4px;font-size:32px;line-height:40px;font-weight:700;color:var(--mustard);font-variant-numeric:tabular-nums}
+.vk-seg{justify-self:start;display:flex;padding:4px;gap:0;border-radius:999px;margin-top:8px}
+.vk-seg button{font:inherit;font-weight:600;font-size:14px;line-height:20px;color:var(--c2);background:transparent;border:0;border-radius:999px;padding:10px 16px;min-height:40px;cursor:pointer}
+.vk-seg button[aria-pressed=true]{background:#CDD2D7;color:#000}
+.vk-seg button:focus-visible{outline:2px solid #00C8FA;outline-offset:2px}
+.vk-list{display:grid;gap:8px;min-height:120px}
+.vk-item{padding:16px;display:grid;gap:8px}
+.vk-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vk-name{font-weight:700;font-size:17px;line-height:24px;overflow-wrap:anywhere}
+.vk-badge{flex:none;font-weight:600;font-size:13px;line-height:16px;padding:6px 10px;border-radius:999px;color:var(--mustard);box-shadow:inset 0 0 0 1px rgba(232,169,30,.55);background:rgba(232,169,30,.12)}
+.vk-contact{font-size:16px;line-height:24px;overflow-wrap:anywhere;user-select:all}
+.vk-note{color:var(--c2);font-size:15px;line-height:22px;overflow-wrap:anywhere;white-space:pre-wrap}
+.vk-when{color:var(--c3);font-size:13px;line-height:16px;font-variant-numeric:tabular-nums}
+.vk-empty{padding:24px 16px;text-align:center;color:var(--c2);font-size:15px;line-height:22px}
+.vk-empty a,.vk-foot a{color:var(--mustard)}
+.vk-src{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+.vk-chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;line-height:20px;color:var(--c2)}
+.vk-chip b{color:var(--c1);font-weight:700;font-variant-numeric:tabular-nums}
+.vk-h2{margin:16px 0 0;padding-inline:12px;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.017em}
+.vk-meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.vk-from{color:var(--c2);font-size:13px;line-height:16px}
+.vk-foot{padding:8px 12px 0;color:var(--c3);font-size:13px;line-height:18px}
+@media(max-width:420px){.vk-stat b{font-size:28px;line-height:36px}.vk h1{font-size:28px;line-height:36px}}
+
+.dash-skeleton{opacity:.5}
+.vk-gate{max-width:360px;margin:15vh auto 0;padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.vk-gate h1{margin:0;padding:0}
+.vk-gate p{margin:0;color:var(--c2);font-size:15px;line-height:22px}
+.vk-gate p.err{color:#ff6b6b}
+#gbtn{min-height:44px;display:flex;justify-content:center}
+.vk-out{justify-self:end;font:inherit;font-size:13px;line-height:16px;color:var(--c3);background:none;border:0;padding:8px 12px;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+<script>
+// Не секрети: без входу власника таблиці ці дві адреси нічого не дають.
+window.VK = {
+  clientId: "211277142865-am0fvtk00hv4gr4bvi3e9fm5d1vcq5tk.apps.googleusercontent.com",
+  api: "https://script.google.com/macros/s/AKfycbziX2ipVnT7jEbPtqnkExh7HIAMFmz1v1OQ8wolwfu3vWZV1pWZdtdeMSvZOvyueZEz/exec"
+};
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="window.__gis&&window.__gis()"></script>
+</head>
+<body>
+<div class="vk">
+  <div class="vk-card vk-gate" id="gate">
+    <div class="vk-logo"><i></i>Vohnyk</div>
+    <h1>Заявки</h1>
+    <p id="msg">Увійди своїм Google-акаунтом, щоб побачити заявки.</p>
+    <div id="gbtn"></div>
+  </div>
+  <div class="vk-wrap" id="app" hidden>
+    <div class="vk-logo"><i></i>Vohnyk</div>
+    <h1>Заявки</h1>
+    <p class="vk-lead"><span id="say-some">Заявок усього: <b id="total">—</b>. Остання надійшла <b id="last">—</b>.</span><span id="say-none" hidden>Заявок поки немає.</span></p>
+    <div class="vk-stats">
+      <div class="vk-card vk-stat"><span>Усього</span><b id="total2">—</b></div>
+      <div class="vk-card vk-stat"><span>Багаття</span><b id="bagattya">—</b></div>
+      <div class="vk-card vk-stat"><span>Стовп</span><b id="stovp">—</b></div>
+    </div>
+    <h2 class="vk-h2">За джерелами</h2>
+    <div class="vk-src" id="sources"></div>
+    <div class="vk-card vk-seg" id="filter" role="group" aria-label="Показати заявки">
+      <button type="button" data-lamp="" aria-pressed="true">Усі</button>
+      <button type="button" data-lamp="Багаття" aria-pressed="false">Багаття</button>
+      <button type="button" data-lamp="Стовп" aria-pressed="false">Стовп</button>
+    </div>
+    <div class="vk-list" id="list"></div>
+    <p class="vk-foot">Найновіші зверху. Джерело — мітка з посилання, за яким людина прийшла (наприклад, ?src=insta); direct означає без мітки, а «без мітки» — заявки до 22.12.2026. Сторінка бере заявки з таблиці «Vohnyk — заявки з лендінгу» щоразу, як ви її відкриваєте.</p>
+    <button type="button" class="vk-out" id="out">Вийти</button>
+  </div>
+</div>
+<script>
+(() => {
+const C = window.VK, KEY = 'vk_idt';
+const $ = id => document.getElementById(id);
+const gate = $('gate'), app = $('app'), msg = $('msg');
+let tok = null, exp = 0, gisInit = false, leads = [], filter = '';
+const now = () => Math.floor(Date.now() / 1000);
+const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'err' : ''; };
+
+function readJwt(t) { try { const p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(p)))); } catch (e) { return null; } }
+function setToken(t) { const p = readJwt(t); if (!p || !p.exp) return false; tok = t; exp = p.exp; try { sessionStorage.setItem(KEY, JSON.stringify({t, exp})); } catch (e) {} return true; }
+function dropToken() { tok = null; exp = 0; try { sessionStorage.removeItem(KEY); } catch (e) {} }
+try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (s && s.t && s.exp - now() > 90) { tok = s.t; exp = s.exp; } } catch (e) {}
+
+function showGate(text, bad) {
+  app.hidden = true; gate.hidden = false;
+  if (text) say(text, bad);
+  initGis();
+}
+function initGis() {
+  if (gisInit || !window.google || !google.accounts || !google.accounts.id) return;
+  google.accounts.id.initialize({ client_id: C.clientId, callback: onCredential, auto_select: true, cancel_on_tap_outside: false,
+    use_fedcm_for_prompt: true, itp_support: true, ux_mode: 'popup' });
+  google.accounts.id.renderButton($('gbtn'), { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', locale: 'uk' });
+  try { google.accounts.id.prompt(); } catch (e) {}
+  gisInit = true;
+}
+window.__gis = () => { if (!gate.hidden) initGis(); };
+function onCredential(r) {
+  if (!r || !r.credential || !setToken(r.credential)) { say('Вхід не вдався. Спробуй ще раз.', true); return; }
+  load();
+}
+
+async function load(retried) {
+  say('Завантажую заявки…');
+  let r;
+  try {
+    const res = await fetch(C.api, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ op: 'leads', token: tok }) });
+    r = await res.json();
+  } catch (e) { showGate('Не вдалося зв’язатися з таблицею. Перевір інтернет і онови сторінку.', true); return; }
+  if (r && r.error === 'auth') {
+    dropToken(); try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+    showGate(r.why === 'not_owner' ? 'Цей Google-акаунт не має доступу до заявок.' : 'Увійди ще раз, щоб побачити заявки.', r.why === 'not_owner');
+    return;
+  }
+  if (!r || r.error || !Array.isArray(r.values)) { showGate('Не вдалося прочитати таблицю з заявками.', true); return; }
+  leads = parse(r.values);
+  gate.hidden = true; app.hidden = false; render();
+}
+
+function parse(values) {
+  const head = (values[0] || []).map(h => String(h).trim());
+  const cols = head.length ? head : ['Коли', "Ім'я", 'Контакт', 'Лампа', 'Коментар', 'Сторінка', 'Джерело'];
+  const rows = [];
+  for (const r of values.slice(1)) {
+    if (!r || !r.some(c => String(c ?? '').trim())) continue;
+    const o = {}; cols.forEach((c, i) => { o[c] = r[i] == null ? '' : String(r[i]); }); rows.push(o);
+  }
+  return rows;
+}
+const when = s => { const m = String(s).match(/^(.*?\d{1,2}:\d{2})(:\d{2})?$/); return m ? m[1] : String(s); };
+const lamp = r => String(r['Лампа'] || '').trim();
+const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+
+function render() {
+  const n = leads.length;
+  $('say-some').hidden = !n; $('say-none').hidden = !!n;
+  $('total').textContent = $('total2').textContent = String(n);
+  $('last').textContent = n ? when(leads[n - 1]['Коли']) : '—';
+  $('bagattya').textContent = String(leads.filter(r => lamp(r) === 'Багаття').length);
+  $('stovp').textContent = String(leads.filter(r => lamp(r) === 'Стовп').length);
+  const m = new Map();
+  for (const r of leads) { const k = String(r['Джерело'] || '').trim() || 'без мітки'; m.set(k, (m.get(k) || 0) + 1); }
+  const src = $('sources'); src.replaceChildren();
+  [...m].sort((a, b) => b[1] - a[1]).forEach(([k, v]) => { const c = el('div', 'vk-card vk-chip', ''); c.append(el('span', '', k), el('b', '', String(v))); src.append(c); });
+  drawList();
+}
+function drawList() {
+  const list = $('list'); list.replaceChildren();
+  const rows = leads.filter(r => !filter || lamp(r) === filter).reverse();
+  if (!rows.length) { list.append(el('div', 'vk-card vk-empty', leads.length ? 'На цю лампу заявок поки немає.' : 'Поки заявок немає. Щойно хтось залишить заявку на сайті, вона з’явиться тут.')); return; }
+  for (const r of rows) {
+    const card = el('article', 'vk-card vk-item', ''), top = el('div', 'vk-top', '');
+    top.append(el('div', 'vk-name', r["Ім'я"] || '—'));
+    if (lamp(r)) top.append(el('span', 'vk-badge', lamp(r)));
+    card.append(top, el('div', 'vk-contact', r['Контакт'] || '—'));
+    if (String(r['Коментар'] || '').trim()) card.append(el('div', 'vk-note', r['Коментар']));
+    const meta = el('div', 'vk-meta', '');
+    meta.append(el('div', 'vk-when', when(r['Коли'])), el('div', 'vk-from', 'Джерело: ' + (String(r['Джерело'] || '').trim() || 'без мітки')));
+    card.append(meta); list.append(card);
+  }
+}
+for (const b of document.querySelectorAll('#filter button')) b.addEventListener('click', () => {
+  filter = b.dataset.lamp || '';
+  for (const x of document.querySelectorAll('#filter button')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+  drawList();
+});
+$('out').addEventListener('click', () => { dropToken(); leads = []; try { google.accounts.id.disableAutoSelect(); } catch (e) {} $('list').replaceChildren(); showGate('Ти вийшов. Увійди знову, щоб побачити заявки.'); });
+
+if (tok && exp - now() > 90) load(); else showGate();
+})();
+</script>
+</body></html>
