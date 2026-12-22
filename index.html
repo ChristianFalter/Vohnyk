@@ -47,6 +47,9 @@ nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
 .hero3d .view{position:absolute;inset:0;border-radius:0;aspect-ratio:auto;box-shadow:none;background:radial-gradient(60% 50% at 60% 55%,#3a2312,#0e0805)}
 .hero3d .top{position:absolute;left:0;right:0;top:0;padding:80px 0 96px;background:linear-gradient(rgba(5,2,1,.85),rgba(5,2,1,.55) 60%,rgba(5,2,1,0));pointer-events:none}
 .hero3d .top .wrap{display:grid;gap:8px;text-align:center;justify-items:center}
+.hero3d .top h1{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+/* на телефоні заголовок стоїть у проміжку між картинами й лампою */
+@media(max-aspect-ratio:3/4){.hero3d .top{padding-top:calc(var(--vh,100svh) * .30 - 36px);background:linear-gradient(rgba(5,2,1,.7),rgba(5,2,1,.25) 70%,rgba(5,2,1,0))}}
 .hero3d .over{position:absolute;left:0;right:0;bottom:0;padding:72px 0 calc(88px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(5,2,1,0),rgba(5,2,1,.7) 45%,rgba(5,2,1,.88))}
 .hero3d .over .wrap{display:grid;gap:12px}
 .hero3d h1,.hero3d .lead{text-shadow:0 2px 24px rgba(0,0,0,.5)}
@@ -188,7 +191,7 @@ footer .wrap{padding-inline:28px}
 <header class="hero3d" id="top">
   <div class="view" id="room" role="img" aria-label="3D-кімната з ялинкою, де стоїть обрана лампа Вогник"></div>
   <div class="top"><div class="wrap">
-    <h1>Створюємо затишок</h1>
+    <h1>Створюємо<br>затишок</h1>
   </div></div>
   <div class="over"><div class="wrap">
     <div class="seg" id="picker" role="group" aria-label="Оберіть лампу">
@@ -411,7 +414,7 @@ function VohnykRoom(THREE){
   box(s, .03, .75, 1.1, M('#15110e', { roughness: .4 }), BW + .02, 1.85, .1, false);
   /* біла стіна з кількома картинами */
   const frameM = M('#1c1713', { roughness: .45 }), oakF = T(wood('#b08457'), { roughness: .5 });
-  for (const [w, h, x, y, map, fm] of [[.62, .8, .42, 1.58, painting, frameM], [.4, .5, 1.12, 1.78, print2, oakF], [.4, .4, 1.12, 1.22, print3, frameM]]){
+  for (const [w, h, x, y, map, fm] of [[.62, .8, .42, 1.78, painting, frameM], [.4, .5, 1.12, 1.98, print2, oakF], [.4, .4, 1.12, 1.42, print3, frameM]]){
     rbox(s, w + .04, h + .04, .03, .004, fm, x, y, -.582);
     add(s, new THREE.PlaneGeometry(w - .04, h - .04), T(map, { roughness: .9 }), x, y, -.5655, false);
   }
@@ -486,7 +489,7 @@ function VohnykRoom(THREE){
     const g = new THREE.Group(); g.position.set(tableX, TY, tableZ); s.add(g);
     const bw = H < .3 ? .09 : .12;
     rbox(g, bw, .05, bw, .008, woodL, 0, .025, 0);
-    const tube = cyl(g, .03, .03, H, M('#f3efe8', { roughness: .45, emissive: C('#6b6256') }), 0, .05 + H / 2, 0, false); tube.receiveShadow = false;
+    const tube = cyl(g, .03, .03, H, M('#f8e9d2', { roughness: .45, emissive: C('#9a7a56') }), 0, .05 + H / 2, 0, false); tube.receiveShadow = false;
     cyl(g, .031, .031, .006, M('#d8d2c8', { roughness: .4 }), 0, .05 + H + .003, 0, false);
     const litM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false,
       uniforms: { edge: { value: 0 }, soft: { value: .14 * H } },
@@ -542,7 +545,7 @@ function VohnykRoom(THREE){
           const u = (x + .5) / FW, sn = Math.sin(Math.PI * u), flk = .025 * Math.sin(t * 3 + u * 11);
           const h = cl(level * 2 - (1 - sn) + flk), a = ss(vb - .16, vb + .08, h), sc = .35 * ss(vb - .5, vb + .12, h), i = (y * FW + x) * 4, dim = 168 + 22 * Math.min(1, level * 1.4) + 30 * sc;
           /* неосвітлений опал: молочний білий, трохи підсвічений розсіяним світлом зсередини */
-          fd[i] = dim + (255 - dim) * a; fd[i+1] = dim * .975 + (215 + 38 * vb - dim * .975) * a; fd[i+2] = dim * .93 + (150 + 75 * vb - dim * .93) * a; fd[i+3] = 255;
+          fd[i] = dim + (255 - dim) * a; fd[i+1] = dim * .91 + (215 + 38 * vb - dim * .91) * a; fd[i+2] = dim * .74 + (150 + 75 * vb - dim * .74) * a; fd[i+3] = 255;
         } }
       fire.needsUpdate = true;
       const sz = L.H / .48, PY = TY + .04, cy = PY + L.H * Math.min(1, level) * .45, on = Math.min(1, level * 3);
