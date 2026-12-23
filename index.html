@@ -252,6 +252,8 @@ h1,h2,p,figcaption,.cta{padding-inline:12px}
 footer .wrap{padding-inline:28px}
 /* Лише десктоп (правки 23.12): картка розміру четвертою в ряду, рівні поля форми, блок «Залиште заявку» вгорі, 32 від заголовка до карток */
 @media(min-width:1024px){
+  /* усі картки й фото на десктопі з заокругленням 32 (поля й кнопки лишаються пілюлями) */
+  .glass:not(.ctrl),.shot,.shots2 img,.pick label{border-radius:32px}
   footer{padding-bottom:32px}
   /* нижня кнопка заявки на десктопі такого ж розміру, як кнопка на першому екрані */
   .btn.dock{left:50%;right:auto;width:auto;max-width:none;margin:0;transform:translateX(-50%)}
