@@ -901,7 +901,7 @@ void main(){
     for (const a of navA) a.addEventListener('click', () => setTimeout(req, 50));
     spy();
   }
-  picker.addEventListener('click', e => { const b = e.target.closest('button[data-lamp]'); if (b){ const w = document.getElementById(b.dataset.lamp.startsWith('truba') ? 'w-truba' : 'w-panel'); if (w) w.checked = true; } if (b) showTab(b.dataset.lamp.startsWith('truba') ? 'truba' : 'panel'); });
+  picker.addEventListener('click', e => { const b = e.target.closest('button[data-lamp]'); if (b){ for (const x of picker.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); const w = document.getElementById(b.dataset.lamp.startsWith('truba') ? 'w-truba' : 'w-panel'); if (w) w.checked = true; } if (b) showTab(b.dataset.lamp.startsWith('truba') ? 'truba' : 'panel'); });
 
 
   /* Липка кнопка ховається, коли видно форму заявки або все, що нижче */
