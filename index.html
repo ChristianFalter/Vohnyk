@@ -90,7 +90,8 @@ nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
 .btn.frost{width:100%;height:56px;background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.25)}
 .btn.frost:hover{background:rgba(255,255,255,.2)}
 /* прибита до низу екрана; текст гірчичний, як галочки у формі */
-.btn.dock{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;max-width:1086px;margin:0 auto;color:var(--mustard)}
+.btn.dock{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;max-width:360px;margin:0 auto;color:var(--mustard)}
+/* нижня кнопка «Хочу таку лампу» до 1024: максимум 360 і по центру; на вузьких телефонах вона й так на всю ширину */
 /* кнопка ховається від блоку заявки й нижче, тож запас під неї внизу сторінки не потрібен */
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
 .hero{padding:56px 0 32px}
