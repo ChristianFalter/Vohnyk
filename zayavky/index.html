@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0805">
-<title>Vohnyk — заявки</title>
+<title>Vohnyk — заявки й відгуки</title>
 <link rel="icon" href="data:,">
 <!--
   Тут немає жодних заявок. Сторінка бере їх зі скрипта таблиці після входу через Google,
@@ -61,6 +61,10 @@ html,body{margin:0;background:#0e0805}
 #gbtn{min-height:44px;display:flex;justify-content:center}
 .vk-out{justify-self:end;font:inherit;font-size:13px;line-height:16px;color:var(--c3);background:none;border:0;padding:8px 12px;cursor:pointer}
 [hidden]{display:none!important}
+.vk-tabs{margin:8px 0 0;justify-self:center}
+.vk-pane{display:grid;gap:8px}
+.vk-item.vk-hit{box-shadow:inset 0 0 0 2px var(--mustard)}
+.vk-item{scroll-margin-top:24px}
 </style>
 <script>
 // Не секрети: без входу власника таблиці ці дві адреси нічого не дають.
@@ -76,11 +80,16 @@ window.VK = {
   <div class="vk-card vk-gate" id="gate">
     <div class="vk-logo"><i></i>Vohnyk</div>
     <h1>Заявки</h1>
-    <p id="msg">Увійди своїм Google-акаунтом, щоб побачити заявки.</p>
+    <p id="msg">Увійди своїм Google-акаунтом, щоб побачити заявки й відгуки.</p>
     <div id="gbtn"></div>
   </div>
   <div class="vk-wrap" id="app" hidden>
     <div class="vk-logo"><i></i>Vohnyk</div>
+    <div class="vk-card vk-seg vk-tabs" id="tabs" role="group" aria-label="Розділ">
+      <button type="button" data-tab="leads" aria-pressed="true">Заявки</button>
+      <button type="button" data-tab="fb" aria-pressed="false">Відгуки</button>
+    </div>
+    <section class="vk-pane" id="pane-leads">
     <h1>Заявки</h1>
     <p class="vk-lead"><span id="say-some">Заявок усього: <b id="total">—</b>. Остання надійшла <b id="last">—</b>.</span><span id="say-none" hidden>Заявок поки немає.</span></p>
     <div class="vk-stats">
@@ -97,6 +106,13 @@ window.VK = {
     </div>
     <div class="vk-list" id="list"></div>
     <p class="vk-foot">Найновіші зверху. Джерело — мітка з посилання, за яким людина прийшла (наприклад, ?src=insta); direct означає без мітки, а «без мітки» — заявки до 22.12.2026. Сторінка бере заявки з таблиці «Vohnyk — заявки з лендінгу» щоразу, як ви її відкриваєте.</p>
+    </section>
+    <section class="vk-pane" id="pane-fb" hidden>
+      <h1>Відгуки</h1>
+      <p class="vk-lead" id="fbLead">—</p>
+      <div class="vk-list" id="fbList"></div>
+      <p class="vk-foot">Найновіші зверху. Відгуки залишають кнопкою «Залишити відгук» у хедері лендінгу; ім'я й телефон необов'язкові.</p>
+    </section>
     <button type="button" class="vk-out" id="out">Вийти</button>
   </div>
 </div>
@@ -105,7 +121,7 @@ window.VK = {
 const C = window.VK, KEY = 'vk_idt';
 const $ = id => document.getElementById(id);
 const gate = $('gate'), app = $('app'), msg = $('msg');
-let tok = null, exp = 0, gisInit = false, leads = [], filter = '';
+let tok = null, exp = 0, gisInit = false, leads = [], fbs = [], filter = '';
 const now = () => Math.floor(Date.now() / 1000);
 const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'err' : ''; };
 
@@ -147,8 +163,8 @@ async function load(retried) {
     return;
   }
   if (!r || r.error || !Array.isArray(r.values)) { showGate('Не вдалося прочитати таблицю з заявками.', true); return; }
-  leads = parse(r.values);
-  gate.hidden = true; app.hidden = false; render();
+  leads = parse(r.values); fbs = parse(Array.isArray(r.feedback) ? r.feedback : []);
+  gate.hidden = true; app.hidden = false; render(); drawFb(); fromHash();
 }
 
 function parse(values) {
@@ -193,6 +209,46 @@ function drawList() {
     card.append(meta); list.append(card);
   }
 }
+/* Відгуки: картка з id v-<ID>, на неї веде посилання з листа (#v-<ID>) */
+function drawFb() {
+  const list = $('fbList'); list.replaceChildren();
+  const n = fbs.length;
+  $('fbLead').textContent = n ? 'Відгуків усього: ' + n + '. Останній ' + when(fbs[n - 1]['Коли']) + '.' : 'Відгуків поки немає.';
+  if (!n) { list.append(el('div', 'vk-card vk-empty', 'Щойно хтось залишить відгук, він з’явиться тут, а тобі прийде лист.')); return; }
+  for (const r of fbs.slice().reverse()) {
+    const card = el('article', 'vk-card vk-item', ''), top = el('div', 'vk-top', '');
+    const id = String(r['ID'] || '').replace(/[^a-z0-9]/gi, '');
+    if (id) card.id = 'v-' + id;
+    top.append(el('div', 'vk-name', String(r["Ім'я"] || '').trim() || 'Без імені'));
+    card.append(top);
+    if (String(r['Телефон'] || '').trim()) card.append(el('div', 'vk-contact', r['Телефон']));
+    card.append(el('div', 'vk-note', r['Відгук'] || ''));
+    const meta = el('div', 'vk-meta', '');
+    meta.append(el('div', 'vk-when', when(r['Коли'])), el('div', 'vk-from', 'Джерело: ' + (String(r['Джерело'] || '').trim() || 'без мітки')));
+    card.append(meta); list.append(card);
+  }
+}
+function showTab(t) {
+  $('pane-leads').hidden = t !== 'leads'; $('pane-fb').hidden = t !== 'fb';
+  for (const x of document.querySelectorAll('#tabs button')) x.setAttribute('aria-pressed', x.dataset.tab === t ? 'true' : 'false');
+  document.title = t === 'fb' ? 'Vohnyk — відгуки' : 'Vohnyk — заявки';
+}
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'vidguky') { showTab('fb'); return; }
+  if (/^v-[a-z0-9]+$/i.test(h)) {
+    showTab('fb'); const c = document.getElementById(h);
+    for (const x of document.querySelectorAll('.vk-hit')) x.classList.remove('vk-hit');
+    if (c) { c.classList.add('vk-hit'); c.scrollIntoView({ block: 'center' }); }
+    return;
+  }
+  showTab('leads');
+}
+addEventListener('hashchange', () => { if (!app.hidden) fromHash(); });
+for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => {
+  history.replaceState(null, '', b.dataset.tab === 'fb' ? '#vidguky' : location.pathname + location.search);
+  showTab(b.dataset.tab);
+});
 for (const b of document.querySelectorAll('#filter button')) b.addEventListener('click', () => {
   filter = b.dataset.lamp || '';
   for (const x of document.querySelectorAll('#filter button')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
