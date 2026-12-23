@@ -58,7 +58,7 @@ nav .links{position:absolute;right:12px;top:50%;transform:translateY(-50%);displ
 nav .links a{color:var(--c2);text-decoration:none;font-size:14px;line-height:20px;font-weight:600}
 nav .links a:hover{color:var(--c1)}
 nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
-@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:760px){nav .links a{display:none}nav .wrap{justify-content:space-between}nav .links{position:static;transform:none}}
 
 .hero3d{position:relative;height:var(--vh,100svh);min-height:480px;margin-top:-64px;overflow:hidden;background:#0e0805}
 .hero3d .view{position:absolute;inset:0;border-radius:0;aspect-ratio:auto;box-shadow:none;background:radial-gradient(60% 50% at 60% 55%,#3a2312,#0e0805)}
@@ -109,6 +109,20 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .hero3d .over .ctrl{position:absolute;left:var(--sx,78%);top:var(--sy,55%);bottom:auto;width:56px;height:var(--sh,280px);max-width:none;padding:0;transform:translate(0,-50%)}
   .hero3d .over .ctrl input{position:absolute;left:50%;top:50%;width:calc(var(--sh,280px) - 32px);flex:none;transform:translate(-50%,-50%) rotate(-90deg)}
 }
+
+/* Другорядна кнопка «Залишити відгук» у хедері і модалка відгуку */
+.fbbtn{height:40px;padding:0 16px;font-size:14px;line-height:20px;background:rgba(255,255,255,.1);color:var(--c1);box-shadow:inset 0 0 0 1px var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.fbbtn:hover{background:rgba(255,255,255,.16)}
+nav .links{align-items:center}
+.fbm{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;color:var(--c1);background:rgba(20,12,8,.86);overflow:auto}
+.fbm::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.fbm form,.fbdone{position:relative;padding:24px;display:grid;gap:16px}
+.fbm h2{margin:0;padding:0 48px 0 0}
+.fbm .small{margin-top:-8px;padding:0}
+.fbm .err:empty{display:none}
+.fbx{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:999px;display:grid;place-items:center;color:var(--c1);background:rgba(255,255,255,.1);cursor:pointer}
+.fbdone{text-align:center;justify-items:center}
+.fbdone h2{padding:0}
 
 .scene{display:grid;gap:12px}
 .view{position:relative;aspect-ratio:4/3;border-radius:32px;overflow:hidden;background:#0c0705;isolation:isolate;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
@@ -237,7 +251,7 @@ footer .wrap{padding-inline:28px}
 
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Vohnyk"><i></i>Vohnyk</a>
-  <div class="links"><a href="#panel">Багаття</a><a href="#truba">Стовп</a><a href="#keruvannya">Керування</a><a href="#faq">Питання</a></div>
+  <div class="links"><a href="#panel">Багаття</a><a href="#truba">Стовп</a><a href="#keruvannya">Керування</a><a href="#faq">Питання</a><button type="button" class="btn fbbtn" id="fbOpen" aria-haspopup="dialog">Залишити відгук</button></div>
 </div></nav>
 
 <header class="hero3d" id="top">
@@ -341,6 +355,24 @@ footer .wrap{padding-inline:28px}
   <div class="lb-track" id="lbT"></div>
   <div class="lb-n" id="lbN"></div>
 </div>
+<dialog class="fbm glass" id="fbm" aria-labelledby="fbTitle">
+  <form id="fbForm" novalidate>
+    <button type="button" class="fbx" id="fbClose" aria-label="Закрити"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="fbTitle">Залишити відгук</h2>
+    <p class="small">Що думаєте про сторінку чи лампи? Нам важливий будь-який відгук.</p>
+    <label class="field"><span>Ім'я, необов'язково</span><input type="text" id="fbName" name="name" autocomplete="given-name"></label>
+    <label class="field"><span>Телефон, необов'язково</span><input type="text" id="fbPhone" name="phone" inputmode="tel" autocomplete="tel"></label>
+    <label class="field"><span>Ваш відгук</span><textarea id="fbText" name="text" required></textarea></label>
+    <input type="text" name="website" id="fbWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <p class="err" id="fbErr" role="alert"></p>
+    <button class="btn" type="submit">Надіслати</button>
+  </form>
+  <div class="fbdone" id="fbDone" hidden>
+    <h2>Дякуємо за відгук!</h2>
+    <p class="small">Ми його вже отримали.</p>
+    <button type="button" class="btn" id="fbOk">Закрити</button>
+  </div>
+</dialog>
 <a class="btn frost dock" href="#zayavka">Хочу таку лампу</a>
 <footer><div class="wrap"><span>Vohnyk · ручна збірка в Україні · 2026</span><a href="#zayavka">Залишити заявку</a></div></footer>
 
@@ -920,6 +952,28 @@ void main(){
         if (body) body.animate(opening ? [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 1 }, { opacity: 0 }], { duration: opening ? D : D * .6, easing: E, fill: 'none' });
         anim.onfinish = () => { anim = null; if (!opening) d.open = false; };
       });
+    });
+  }
+
+  /* Відгук: модалка з кнопки в хедері, надсилає в ту саму таблицю (вкладка «Відгуки») */
+  {
+    const m = $('fbm'), ff = $('fbForm'), fe = $('fbErr'), done = $('fbDone');
+    let busy = false;
+    const open = () => { ff.hidden = false; done.hidden = true; fe.textContent = ''; if (m.showModal) m.showModal(); else m.setAttribute('open', ''); setTimeout(() => $('fbText').focus(), 50); };
+    const close = () => { if (m.close) m.close(); else m.removeAttribute('open'); };
+    $('fbOpen').addEventListener('click', open);
+    $('fbClose').addEventListener('click', close); $('fbOk').addEventListener('click', close);
+    m.addEventListener('click', e => { if (e.target === m) close(); });
+    ff.addEventListener('submit', async e => {
+      e.preventDefault(); if (busy) return;
+      const data = { kind: 'feedback', name: $('fbName').value.trim(), phone: $('fbPhone').value.trim(), text: $('fbText').value.trim(),
+        website: $('fbWeb').value, page: location.href, src: SRC };
+      if (!data.text){ fe.textContent = 'Напишіть, будь ласка, відгук.'; $('fbText').focus(); return; }
+      fe.textContent = '';
+      const sb = ff.querySelector('button[type=submit]'); busy = true; sb.disabled = true; sb.textContent = 'Надсилаємо…';
+      try { await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) }); }
+      catch (_) { fe.textContent = 'Не вдалося надіслати. Спробуйте ще раз трохи пізніше.'; busy = false; sb.disabled = false; sb.textContent = 'Надіслати'; return; }
+      busy = false; sb.disabled = false; sb.textContent = 'Надіслати'; ff.reset(); ff.hidden = true; done.hidden = false; $('fbOk').focus();
     });
   }
 
