@@ -271,7 +271,7 @@ footer .wrap{padding-inline:28px}
 
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Vohnyk"><i></i>Vohnyk</a>
-  <div class="links"><a href="#panel">Багаття</a><a href="#truba">Стовп</a><a href="#keruvannya">Керування</a><a href="#faq">Питання</a><button type="button" class="btn fbbtn" id="fbOpen" aria-haspopup="dialog">Залишити відгук</button></div>
+  <div class="links"><a href="#lampy">Опис</a><a href="#keruvannya">Керування</a><a href="#faq">Питання</a><button type="button" class="btn fbbtn" id="fbOpen" aria-haspopup="dialog">Залишити відгук</button></div>
 </div></nav>
 
 <header class="hero3d" id="top">
@@ -889,7 +889,6 @@ void main(){
       if (tabsBar && lampy){ const tt = tabsBar.getBoundingClientRect().top, lb = lampy.getBoundingClientRect().bottom;
         const st = tt <= 64.5 && lb > 64 + tabsBar.offsetHeight + 24; tabsBar.classList.toggle('stuck', st); document.body.classList.toggle('tabs-stuck', st); }
       for (const el of secs){ const r = el.getBoundingClientRect(); if (r.top <= line && r.bottom > line){ cur = el.id; break; } }
-      if (cur === 'lampy') cur = (ltabs.find(t => t.getAttribute('aria-selected') === 'true') || ltabs[0]).getAttribute('aria-controls');
       for (const a of navA){ const on = a.getAttribute('href') === '#' + cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } };
     const req = () => { if (!raf) raf = requestAnimationFrame(spy); };
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
