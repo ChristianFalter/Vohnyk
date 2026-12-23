@@ -57,6 +57,11 @@ nav .wrap{position:relative;display:flex;align-items:center;justify-content:cent
 nav .links{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:20px}
 nav .links a{color:var(--c2);text-decoration:none;font-size:14px;line-height:20px;font-weight:600}
 nav .links a:hover{color:var(--c1)}
+nav .links a{position:relative;transition:color .2s}
+nav .links a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--mustard);transform:scaleX(0);transition:transform .25s}
+nav .links a.on{color:var(--c1)}
+nav .links a.on::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){nav .links a::after{transition:none}}
 nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
 @media(max-width:760px){nav .links a{display:none}nav .wrap{justify-content:space-between}nav .links{position:static;transform:none}}
 
@@ -101,6 +106,8 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .hero3d .top h1{font-size:clamp(48px,4.4vw,72px);padding-inline:0}
   nav .wrap{max-width:1240px;padding:0 48px;justify-content:flex-start}
   nav .links{right:48px}
+  /* хедер: довший і м'якший фейд, сильніше розмиття, без різких країв */
+  nav::before{bottom:-96px;background:linear-gradient(rgba(5,2,1,.72) 0,rgba(5,2,1,.5) 30%,rgba(5,2,1,.22) 60%,rgba(5,2,1,.06) 82%,rgba(5,2,1,0) 100%);-webkit-backdrop-filter:blur(40px) saturate(1.3);backdrop-filter:blur(40px) saturate(1.3);-webkit-mask-image:linear-gradient(#000 0,#000 28%,rgba(0,0,0,.7) 50%,rgba(0,0,0,.3) 72%,rgba(0,0,0,.08) 88%,transparent 100%);mask-image:linear-gradient(#000 0,#000 28%,rgba(0,0,0,.7) 50%,rgba(0,0,0,.3) 72%,rgba(0,0,0,.08) 88%,transparent 100%)}
   .hcta{display:inline-flex;pointer-events:auto;background:rgba(232,169,30,.9);color:#1A0F04;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,214,120,.55),0 10px 32px rgba(0,0,0,.45)}
   .hcta:hover{background:rgba(240,180,45,.95)}
   .hero3d .over{top:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 32px;pointer-events:none;background:linear-gradient(rgba(5,2,1,0) 70%,rgba(5,2,1,.45))}
@@ -155,6 +162,12 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mustard);background:tran
 .lb-x{position:absolute;z-index:2;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border:0;border-radius:999px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24);cursor:pointer}
 .lb-n{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--c2);font-size:14px;line-height:20px;pointer-events:none}
 .ltabs{display:flex;gap:16px;margin-bottom:12px;padding-inline:12px}
+/* таби ламп прилипають під хедером, поки видно блок про лампи; фон з'являється лише коли прилипли */
+.ltabs{position:sticky;top:64px;z-index:4}
+.ltabs::before{content:'';position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:-64px;bottom:-28px;pointer-events:none;background:linear-gradient(rgba(5,2,1,.8) 0,rgba(5,2,1,.62) 65%,rgba(5,2,1,0) 100%);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);-webkit-mask-image:linear-gradient(#000 0,#000 65%,transparent 100%);mask-image:linear-gradient(#000 0,#000 65%,transparent 100%);opacity:0;transition:opacity .2s}
+.ltabs.stuck::before{opacity:1}
+nav::before{transition:opacity .2s}
+body.tabs-stuck nav::before{opacity:0}
 .ltabs h2{margin:0;padding:0}
 .ltabs button{all:unset;cursor:pointer;font:inherit;color:var(--c1);opacity:.6;transition:opacity .2s;border-radius:8px}
 .ltabs button[aria-selected=true]{opacity:1}
@@ -861,6 +874,25 @@ void main(){
     t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); showTab(ltabs[(i + 1) % ltabs.length].getAttribute('aria-controls'), true); } }); });
   for (const a of document.querySelectorAll('a[href="#panel"],a[href="#truba"]')) a.addEventListener('click', e => { e.preventDefault(); const id = a.getAttribute('href').slice(1); showTab(id); document.getElementById('lampy').scrollIntoView({ behavior: 'smooth' }); });
   if (location.hash === '#truba') showTab('truba');
+
+  /* Підсвітка пункту меню того розділу, до якого дійшов скрол */
+  {
+    const navA = [...document.querySelectorAll('nav .links a')];
+    const secs = ['lampy', 'keruvannya', 'zayavka', 'faq'].map(id => document.getElementById(id)).filter(Boolean);
+    let raf = 0;
+    const tabsBar = document.querySelector('.ltabs'), lampy = document.getElementById('lampy');
+    const spy = () => { raf = 0; const line = innerHeight * 0.4; let cur = '';
+      if (tabsBar && lampy){ const tt = tabsBar.getBoundingClientRect().top, lb = lampy.getBoundingClientRect().bottom;
+        const st = tt <= 64.5 && lb > 64 + tabsBar.offsetHeight + 24; tabsBar.classList.toggle('stuck', st); document.body.classList.toggle('tabs-stuck', st); }
+      for (const el of secs){ const r = el.getBoundingClientRect(); if (r.top <= line && r.bottom > line){ cur = el.id; break; } }
+      if (cur === 'lampy') cur = (ltabs.find(t => t.getAttribute('aria-selected') === 'true') || ltabs[0]).getAttribute('aria-controls');
+      for (const a of navA){ const on = a.getAttribute('href') === '#' + cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } };
+    const req = () => { if (!raf) raf = requestAnimationFrame(spy); };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+    ltabs.forEach(t => t.addEventListener('click', req)); picker.addEventListener('click', req);
+    for (const a of navA) a.addEventListener('click', () => setTimeout(req, 50));
+    spy();
+  }
   picker.addEventListener('click', e => { const b = e.target.closest('button[data-lamp]'); if (b){ const w = document.getElementById(b.dataset.lamp.startsWith('truba') ? 'w-truba' : 'w-panel'); if (w) w.checked = true; } if (b) showTab(b.dataset.lamp.startsWith('truba') ? 'truba' : 'panel'); });
 
 
