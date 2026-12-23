@@ -250,6 +250,10 @@ h1,h2,p,figcaption,.cta{padding-inline:12px}
 footer .wrap{padding-inline:28px}
 /* Лише десктоп (правки 23.12): картка розміру четвертою в ряду, рівні поля форми, блок «Залиште заявку» вгорі, 32 від заголовка до карток */
 @media(min-width:1024px){
+  /* нижня кнопка заявки на десктопі такого ж розміру, як кнопка на першому екрані */
+  .btn.dock{left:50%;right:auto;width:auto;max-width:none;margin:0;transform:translateX(-50%)}
+  .btn.dock.away{transform:translate(-50%,16px)}
+  .btn.dock:active{transform:translateX(-50%) scale(.97)}
   .feats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .feats .size{grid-column:auto}
   form{padding:24px}
