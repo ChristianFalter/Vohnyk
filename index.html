@@ -164,7 +164,7 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mustard);background:tran
 .ltabs{display:flex;gap:16px;margin-bottom:12px;padding-inline:12px}
 /* таби ламп прилипають під хедером, поки видно блок про лампи; фон з'являється лише коли прилипли */
 .ltabs{position:sticky;top:64px;z-index:4}
-.ltabs::before{content:'';position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:-64px;bottom:-28px;pointer-events:none;background:linear-gradient(rgba(5,2,1,.8) 0,rgba(5,2,1,.62) 65%,rgba(5,2,1,0) 100%);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);-webkit-mask-image:linear-gradient(#000 0,#000 65%,transparent 100%);mask-image:linear-gradient(#000 0,#000 65%,transparent 100%);opacity:0;transition:opacity .2s}
+.ltabs::before{content:'';position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:-64px;bottom:-72px;pointer-events:none;background:linear-gradient(rgba(5,2,1,.8) 0,rgba(5,2,1,.62) 45%,rgba(5,2,1,.28) 66%,rgba(5,2,1,.08) 86%,rgba(5,2,1,0) 100%);-webkit-backdrop-filter:blur(30px) saturate(1.3);backdrop-filter:blur(30px) saturate(1.3);-webkit-mask-image:linear-gradient(#000 0,#000 45%,rgba(0,0,0,.7) 60%,rgba(0,0,0,.3) 76%,rgba(0,0,0,.08) 90%,transparent 100%);mask-image:linear-gradient(#000 0,#000 45%,rgba(0,0,0,.7) 60%,rgba(0,0,0,.3) 76%,rgba(0,0,0,.08) 90%,transparent 100%);opacity:0;transition:opacity .2s}
 .ltabs.stuck::before{opacity:1}
 nav::before{transition:opacity .2s}
 body.tabs-stuck nav::before{opacity:0}
