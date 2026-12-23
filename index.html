@@ -90,7 +90,8 @@ nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
 .btn.frost:hover{background:rgba(255,255,255,.2)}
 /* прибита до низу екрана; текст гірчичний, як галочки у формі */
 .btn.dock{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;max-width:1086px;margin:0 auto;color:var(--mustard)}
-body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+/* кнопка ховається від блоку заявки й нижче, тож запас під неї внизу сторінки не потрібен */
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
 .hero{padding:56px 0 32px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 .hero h1,.hero .lead{text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -243,7 +244,7 @@ details.is-open summary::after{transform:rotate(45deg)}
 details{overflow:hidden}
 details p{color:var(--c2);padding:0 16px 16px;max-width:none}
 
-footer{padding:32px 0 48px;color:var(--c2);font-size:13px;line-height:16px}
+footer{padding:32px 0 16px;color:var(--c2);font-size:13px;line-height:16px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 h1,h2,p,figcaption,.cta{padding-inline:12px}
 .glass p,.err{padding-inline:0}
@@ -251,6 +252,7 @@ h1,h2,p,figcaption,.cta{padding-inline:12px}
 footer .wrap{padding-inline:28px}
 /* Лише десктоп (правки 23.12): картка розміру четвертою в ряду, рівні поля форми, блок «Залиште заявку» вгорі, 32 від заголовка до карток */
 @media(min-width:1024px){
+  footer{padding-bottom:32px}
   /* нижня кнопка заявки на десктопі такого ж розміру, як кнопка на першому екрані */
   .btn.dock{left:50%;right:auto;width:auto;max-width:none;margin:0;transform:translateX(-50%)}
   .btn.dock.away{transform:translate(-50%,16px)}
