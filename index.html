@@ -171,6 +171,10 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mustard);background:tran
 /* коли блок про лампи закінчується, прилиплі таби ховаються, а не їдуть поверх карток */
 .ltabs{transition:opacity .2s}
 .ltabs.leaving{opacity:0;pointer-events:none}
+/* опис лампи під табами по центру */
+#panel>p,#truba>p{margin-inline:auto;text-align:center}
+/* усі картки й фото з заокругленням 32 на десктопі й мобільному (поля й кнопки лишаються пілюлями) */
+html .glass:not(.ctrl),html .shot,html .shots2 img,html .pick label{border-radius:32px}
 nav::before{transition:opacity .2s}
 body.tabs-stuck nav::before{opacity:0}
 .ltabs h2{margin:0;padding:0}
@@ -255,8 +259,6 @@ h1,h2,p,figcaption,.cta{padding-inline:12px}
 footer .wrap{padding-inline:28px}
 /* Лише десктоп (правки 23.12): картка розміру четвертою в ряду, рівні поля форми, блок «Залиште заявку» вгорі, 32 від заголовка до карток */
 @media(min-width:1024px){
-  /* усі картки й фото на десктопі з заокругленням 32 (поля й кнопки лишаються пілюлями) */
-  .glass:not(.ctrl),.shot,.shots2 img,.pick label{border-radius:32px}
   footer{padding-bottom:32px}
   /* на десктопі нижня кнопка справа, біла, як кнопка у формі */
   .btn.dock{left:auto;right:max(16px,calc((100% - 1086px) / 2));width:auto;max-width:none;margin:0;transform:none;background:var(--c1);color:var(--on);font-weight:600;box-shadow:0 10px 32px rgba(0,0,0,.45)}
