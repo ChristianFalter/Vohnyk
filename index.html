@@ -895,7 +895,7 @@ void main(){
     let raf = 0;
     const tabsBar = document.querySelector('.ltabs'), lampy = document.getElementById('lampy');
     const spy = () => { raf = 0; const line = innerHeight * 0.4; let cur = '';
-      if (tabsBar && lampy){ const tt = tabsBar.getBoundingClientRect().top, lb = lampy.getBoundingClientRect().bottom;
+      if (tabsBar && lampy){ const tt = tabsBar.getBoundingClientRect().top, lb = tabsBar.parentElement.getBoundingClientRect().bottom;
         const top = parseFloat(getComputedStyle(tabsBar).top) || 64; const st = tt <= top + .5 && lb > top + tabsBar.offsetHeight + 24; tabsBar.classList.toggle('stuck', st); tabsBar.classList.toggle('leaving', tt <= top + .5 && !st); document.body.classList.toggle('tabs-stuck', st); }
       for (const el of secs){ const r = el.getBoundingClientRect(); if (r.top <= line && r.bottom > line){ cur = el.id; break; } }
       for (const a of navA){ const on = a.getAttribute('href') === '#' + cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } };
