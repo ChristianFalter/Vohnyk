@@ -255,10 +255,11 @@ footer .wrap{padding-inline:28px}
   /* усі картки й фото на десктопі з заокругленням 32 (поля й кнопки лишаються пілюлями) */
   .glass:not(.ctrl),.shot,.shots2 img,.pick label{border-radius:32px}
   footer{padding-bottom:32px}
-  /* нижня кнопка заявки на десктопі такого ж розміру, як кнопка на першому екрані */
-  .btn.dock{left:50%;right:auto;width:auto;max-width:none;margin:0;transform:translateX(-50%)}
-  .btn.dock.away{transform:translate(-50%,16px)}
-  .btn.dock:active{transform:translateX(-50%) scale(.97)}
+  /* на десктопі нижня кнопка справа, біла, як кнопка у формі */
+  .btn.dock{left:auto;right:max(16px,calc((100% - 1086px) / 2));width:auto;max-width:none;margin:0;transform:none;background:var(--c1);color:var(--on);font-weight:600;box-shadow:0 10px 32px rgba(0,0,0,.45)}
+  .btn.dock:hover{background:#fff}
+  .btn.dock.away{transform:translateY(16px)}
+  .btn.dock:active{transform:scale(.97)}
   .feats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .feats .size{grid-column:auto}
   form{padding:56px}
