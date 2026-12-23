@@ -64,6 +64,8 @@ nav .links a.on::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){nav .links a::after{transition:none}}
 nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
 @media(max-width:760px){nav .links a{display:none}nav .wrap{justify-content:space-between}nav .links{position:static;transform:none}}
+/* на вузьких екранах з меню логотип ліворуч, щоб «Як це працює» не налазило на нього */
+@media(min-width:761px) and (max-width:1023px){nav .wrap{justify-content:flex-start}}
 
 .hero3d{position:relative;height:var(--vh,100svh);min-height:480px;margin-top:-64px;overflow:hidden;background:#0e0805}
 .hero3d .view{position:absolute;inset:0;border-radius:0;aspect-ratio:auto;box-shadow:none;background:radial-gradient(60% 50% at 60% 55%,#3a2312,#0e0805)}
