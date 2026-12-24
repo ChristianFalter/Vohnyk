@@ -178,7 +178,7 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mustard);background:tran
 /* опис лампи під табами по центру */
 #panel>p,#truba>p{margin-inline:auto;text-align:center}
 /* правки за відгуками 24.12: рядок під заголовком, підписи «Дві моделі» і «Яскравість» */
-.hero3d .top .lead{margin:12px 0 0;padding-inline:0;max-width:340px;font-size:16px;line-height:24px;text-wrap:balance}
+.hero3d .top .lead{margin:-4px 0 0;padding-inline:0;max-width:340px;font-size:16px;line-height:24px;text-wrap:balance}
 .segcap{margin:0;justify-self:center;font-size:14px;line-height:20px;font-weight:600;color:var(--c2);text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .hero3d .ctrl label{text-shadow:none}
 @media(min-width:1024px) and (min-aspect-ratio:5/4){
@@ -705,6 +705,12 @@ function VohnykRoom(THREE, opt = {}){
     const [rx, ty] = at(tableX + P.W / 2 + .03, TY + .04 + P.H), [, by] = at(tableX + P.W / 2 + .03, TY), [cx] = at(tableX, TY);
     return { x: rx, cx, top: ty, bottom: by };
   }
+  /* на телефоні: низ картин і верх вищої лампи (Стовп), частки висоти кадру, щоб поставити текст між ними */
+  function gap(){
+    const v = new THREE.Vector3(); cam.updateMatrixWorld();
+    const y = (x, yy, z) => { v.set(x, yy, z).project(cam); return (1 - v.y) / 2; };
+    return { paint: Math.max(y(.42, 1.78 - .42, -.582), y(1.12, 1.42 - .22, -.582)), lamp: y(tableX, TY + .05 + lamps['truba-velyka'].H + .006, tableZ) };
+  }
   fit(4 / 3);
 
   let cur = 'truba-velyka', level = .7, t = 0, last = '';
@@ -746,7 +752,7 @@ function VohnykRoom(THREE, opt = {}){
     const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromEquirectangular(env);
     glassMats.forEach(m => { m.envMap = rt.texture; m.envMapIntensity = .9; m.needsUpdate = true; }); pm.dispose();
   }
-  return { scene: s, camera: cam, fit, anchor, set, setLamp, initEnv, ready: Promise.all(waits), get lamp(){ return cur; }, get kind(){ return lamps[cur].kind; } };
+  return { scene: s, camera: cam, fit, anchor, gap, set, setLamp, initEnv, ready: Promise.all(waits), get lamp(){ return cur; }, get kind(){ return lamps[cur].kind; } };
 }
 </script>
 <script>
@@ -879,7 +885,18 @@ void main(){
       r3.setSize(w, h, false); R.fit(w / h, d ? .2 : 0);
       if (d){ const a = R.anchor(), sh = Math.max(200, (a.bottom - a.top) * h);
         hero.style.setProperty('--sx', (a.x * w + 24) + 'px'); hero.style.setProperty('--sy', ((a.top + a.bottom) / 2 * h) + 'px'); hero.style.setProperty('--sh', sh + 'px'); hero.style.setProperty('--lx', (a.cx * w) + 'px'); }
+      placeText(h);
       draw(false); }).observe(roomView);
+    /* на телефоні текст першого екрана стоїть посередині між картинами й лампою; якщо місця мало, головне не закрити лампу */
+    const PORT = matchMedia('(max-aspect-ratio: 3/4)'), topBox = hero.querySelector('.top'), topWrap = topBox.querySelector('.wrap');
+    function placeText(h){
+      if (DESK.matches || !PORT.matches){ topBox.style.paddingTop = ''; return; }
+      h = h || roomView.clientHeight; const g = R.gap(), pb = g.paint * h, lt = g.lamp * h, th = topWrap.offsetHeight;
+      let y = (pb + lt) / 2 - th / 2;
+      y = Math.max(y, 72); y = Math.min(y, lt - 8 - th);
+      topBox.style.paddingTop = Math.round(y) + 'px';
+    }
+    if (document.fonts) document.fonts.ready.then(() => placeText());
     let t = 0, last = 0, vis = true, raf = 0;
     const loop = now => { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
       draw(R.set(lv(), t)); raf = (vis && R.kind === 'panel' && !reduce) ? requestAnimationFrame(loop) : 0; };
