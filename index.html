@@ -91,7 +91,7 @@ nav .btn{height:40px;padding:0 16px;font-size:14px;line-height:20px}
 .btn.frost:hover{background:rgba(255,255,255,.2)}
 /* прибита до низу екрана; текст гірчичний, як галочки у формі */
 .btn.dock{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;max-width:360px;margin:0 auto;color:var(--mustard)}
-/* нижня кнопка «Хочу таку лампу» до 1024: максимум 360 і по центру; на вузьких телефонах вона й так на всю ширину */
+/* нижня кнопка «Дізнатись про старт продажів» до 1024: максимум 360 і по центру; на вузьких телефонах вона й так на всю ширину */
 /* кнопка ховається від блоку заявки й нижче, тож запас під неї внизу сторінки не потрібен */
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
 .hero{padding:56px 0 32px}
@@ -177,6 +177,15 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mustard);background:tran
 @media(min-width:1024px){#lampy{scroll-margin-top:52px}}
 /* опис лампи під табами по центру */
 #panel>p,#truba>p{margin-inline:auto;text-align:center}
+/* правки за відгуками 24.12: рядок під заголовком, підписи «Дві моделі» і «Яскравість» */
+.hero3d .top .lead{margin:12px 0 0;max-width:340px;font-size:16px;line-height:24px;text-wrap:balance}
+.segcap{margin:0;justify-self:center;font-size:14px;line-height:20px;font-weight:600;color:var(--c2);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero3d .ctrl label{text-shadow:none}
+@media(min-width:1024px) and (min-aspect-ratio:5/4){
+  .hero3d .top .lead{margin:-8px 0 0;max-width:420px;font-size:18px;line-height:28px}
+  .hero3d .over .segcap{position:absolute;left:50%;bottom:96px;transform:translateX(-50%)}
+  .hero3d .over .ctrl label{position:absolute;left:50%;bottom:100%;margin-bottom:8px;transform:translateX(-50%);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+}
 /* орієнтовна ціна обраної лампи під описом */
 #panel>.price,#truba>.price{margin:12px auto 0;color:var(--c2);font-size:16px;line-height:24px}
 .price b{color:var(--mustard);font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.011em}
@@ -289,14 +298,16 @@ footer .wrap{padding-inline:28px}
   <div class="view" id="room" role="img" aria-label="3D-кімната з ялинкою, де стоїть обрана лампа Vohnyk"></div>
   <div class="top"><div class="wrap">
     <h1>Створюємо <br>затишок</h1>
-    <a class="btn hcta" href="#zayavka">Хочу таку лампу</a>
+    <p class="lead">Лампи на дерев'яній основі: тепле світло піднімається знизу вгору, а керуєте ним з телефона</p>
+    <a class="btn hcta" href="#zayavka">Дізнатись про старт продажів</a>
   </div></div>
   <div class="over"><div class="wrap">
+    <p class="segcap" aria-hidden="true">Дві моделі</p>
     <div class="seg" id="picker" role="group" aria-label="Оберіть лампу">
       <button type="button" data-lamp="panel-velyka" aria-pressed="true">Багаття</button>
       <button type="button" data-lamp="truba-velyka" aria-pressed="false">Стовп</button>
     </div>
-    <div class="ctrl glass"><input id="lvl" type="range" min="0" max="100" step="any" value="50" aria-label="Яскравість обраної лампи"></div>
+    <div class="ctrl glass"><label for="lvl">Яскравість</label><input id="lvl" type="range" min="0" max="100" step="any" value="50" aria-label="Яскравість обраної лампи"></div>
   </div></div>
 </header>
 
@@ -363,7 +374,7 @@ footer .wrap{padding-inline:28px}
       <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="field"><span>Коментар, якщо хочете (наприклад, для якої кімнати)</span><textarea id="note" name="note"></textarea></label>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn" type="submit">Хочу таку лампу</button>
+      <button class="btn" type="submit">Дізнатись про старт продажів</button>
     </form>
   </div>
 </div></section>
@@ -403,7 +414,7 @@ footer .wrap{padding-inline:28px}
     <button type="button" class="btn" id="fbOk">Закрити</button>
   </div>
 </dialog>
-<a class="btn frost dock" href="#zayavka">Хочу таку лампу</a>
+<a class="btn frost dock" href="#zayavka">Дізнатись про старт продажів</a>
 <footer><div class="wrap"><span>Vohnyk · ручна збірка в Україні · 2026</span><a href="#zayavka">Залишити заявку</a></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
