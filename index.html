@@ -186,12 +186,21 @@ input[type=range]{flex:1;height:44px;accent-color:var(--mustard);background:tran
   .hero3d .over .segcap{position:absolute;left:50%;bottom:96px;transform:translateX(-50%)}
   .hero3d .over .ctrl label{position:absolute;left:50%;bottom:100%;margin-bottom:8px;transform:translateX(-50%);text-shadow:0 1px 12px rgba(0,0,0,.6)}
 }
+/* перший екран не на десктопі: заголовок в один рядок, текст одразу під хедером, щоб не закривати лампу */
+@media (max-width:1023px),(max-aspect-ratio:5/4){
+  .hero3d .top h1 br{display:none}
+  .hero3d .top h1{font-size:min(32px,8.4vw);white-space:nowrap}
+}
+@media(max-aspect-ratio:3/4){.hero3d .top{padding-top:84px}}
 /* блок ціни зі знижкою під описом обраної лампи; відсоток задає PCT у скрипті */
 .offer{display:grid;justify-items:center;gap:8px;max-width:480px;margin:24px auto 0;padding:24px;text-align:center;border-radius:32px}
 .offer p{margin:0;max-width:none}
 .offer-tag{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:var(--mustard);color:#1A0F04;font-weight:700;font-size:16px;line-height:24px;font-variant-numeric:tabular-nums}
-.offer-price{color:var(--c1);font-size:16px;line-height:24px}
+.offer-price{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 10px;color:var(--c1);font-size:16px;line-height:24px}
+.offer-price>*{white-space:nowrap}
+.offer-price s{color:var(--c2);font-size:18px;text-decoration-thickness:1.5px}
 .offer-price b{color:var(--mustard);font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.011em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .offer-note{color:var(--c1);font-size:15px;line-height:22px;text-wrap:balance}
 .offer+.shot{margin-top:8px}
 /* усі картки й фото з заокругленням 32 на десктопі й мобільному (поля й кнопки лишаються пілюлями) */
@@ -303,7 +312,7 @@ footer .wrap{padding-inline:28px}
   <div class="view" id="room" role="img" aria-label="3D-кімната з ялинкою, де стоїть обрана лампа Vohnyk"></div>
   <div class="top"><div class="wrap">
     <h1>Створюємо <br>затишок</h1>
-    <p class="lead">Лампи на дерев'яній основі: тепле світло піднімається знизу вгору, а керуєте ним з телефона</p>
+    <p class="lead">LED-лампи на дерев'яній основі з теплим білим світлом</p>
     <a class="btn hcta" href="#zayavka">Дізнатись про старт продажів</a>
   </div></div>
   <div class="over"><div class="wrap">
@@ -322,7 +331,7 @@ footer .wrap{padding-inline:28px}
     <p>Молочний акрил, за яким світло росте знизу одним м'яким горбом, як полум'я багаття. Що вищий рівень, то вище піднімається вогонь. На максимумі світиться вся площина.</p>
     <div class="offer glass">
       <span class="offer-tag">−<span data-pct>50</span>%</span>
-      <p class="offer-price">Орієнтовно <b>6 300 ₴</b></p>
+      <p class="offer-price"><span>Орієнтовно</span> <s><span class="vh">звичайна ціна </span>6 300 ₴</s> <b><span class="vh">ціна зі знижкою </span><span data-sale="6300">3 150</span> ₴</b></p>
       <p class="offer-note">Знижка <span data-pct>50</span>% тим, хто залишить заявку зараз, до старту продажів</p>
     </div>
     <img class="shot" src="img/panel.webp" width="1536" height="1024" alt="Багаття Vohnyk крупним планом: молочний акрил світиться теплим світлом знизу, дерев’яна основа" loading="lazy" decoding="async">
@@ -338,7 +347,7 @@ footer .wrap{padding-inline:28px}
     <p>Матова трубка, всередині якої світло піднімається знизу вгору. Тягнете повзунок, і лампа наповнюється, як термометр: на третину для нічника, повністю для читання.</p>
     <div class="offer glass">
       <span class="offer-tag">−<span data-pct>50</span>%</span>
-      <p class="offer-price">Орієнтовно <b>3 300 ₴</b></p>
+      <p class="offer-price"><span>Орієнтовно</span> <s><span class="vh">звичайна ціна </span>3 300 ₴</s> <b><span class="vh">ціна зі знижкою </span><span data-sale="3300">1 650</span> ₴</b></p>
       <p class="offer-note">Знижка <span data-pct>50</span>% тим, хто залишить заявку зараз, до старту продажів</p>
     </div>
     <img class="shot" src="img/truba.webp" width="1536" height="1024" alt="Стовп Vohnyk крупним планом: матова трубка світиться знизу на дві третини, дубова основа" loading="lazy" decoding="async">
@@ -370,7 +379,7 @@ footer .wrap{padding-inline:28px}
 <section id="zayavka"><div class="wrap split">
   <div>
     <h2>Залиште заявку</h2>
-    <p>Зараз ми збираємо перші зразки. Орієнтовна ціна: Стовп близько 3 300 ₴, Багаття близько 6 300 ₴. Залиште контакт, і ми напишемо, щойно перша партія буде готова. Остаточну ціну ті, хто залишить заявку, дізнаються першими. Тим, хто залишить заявку до старту продажів, знижка <span data-pct>50</span>%.</p>
+    <p>Зараз ми збираємо перші зразки. Орієнтовна ціна: Стовп близько 3 300 ₴, Багаття близько 6 300 ₴. Залиште контакт, і ми напишемо, щойно перша партія буде готова. Остаточну ціну ті, хто залишить заявку, дізнаються першими. Тим, хто залишить заявку до старту продажів, знижка <span data-pct>50</span>%: Стовп за <span data-sale="3300">1 650</span> ₴, Багаття за <span data-sale="6300">3 150</span> ₴.</p>
     <p class="small">Це не замовлення й не оплата. Контакт використаємо лише для того, щоб написати про Vohnyk.</p>
   </div>
   <div id="formBox">
@@ -395,7 +404,7 @@ footer .wrap{padding-inline:28px}
 <section id="faq"><div class="wrap" style="max-width:820px">
   <h2>Питання</h2>
   <div class="faq glass">
-  <details><summary>Скільки коштуватиме?</summary><p>Орієнтовно 3 300 ₴ за Стовп і 6 300 ₴ за Багаття. Зарядки на 65 Вт у ціні немає. Остаточну ціну напишемо всім, хто залишив заявку, до того як відкриємо продаж. Тим, хто залишить заявку до старту продажів, знижка <span data-pct>50</span>%.</p></details>
+  <details><summary>Скільки коштуватиме?</summary><p>Орієнтовно 3 300 ₴ за Стовп і 6 300 ₴ за Багаття. Зарядки на 65 Вт у ціні немає. Остаточну ціну напишемо всім, хто залишив заявку, до того як відкриємо продаж. Тим, хто залишить заявку до старту продажів, знижка <span data-pct>50</span>%: Стовп за <span data-sale="3300">1 650</span> ₴, Багаття за <span data-sale="6300">3 150</span> ₴.</p></details>
   <details><summary>Чи треба платити зараз?</summary><p>Ні. Заявка нічого не коштує і ні до чого не зобов'язує.</p></details>
   <details><summary>Коли можна буде купити?</summary><p>Після перших зразків. Точну дату повідомимо тим, хто залишив заявку.</p></details>
   <details><summary>Від чого працює лампа?</summary><p>Від USB-C: підійде зарядка на 65 Вт або павербанк. Від слабшої зарядки лампа теж працює, але світить тьмяніше.</p></details>
@@ -909,6 +918,8 @@ void main(){
   /* Знижка для тих, хто залишить заявку до старту продажів: зміни число тут, і воно зміниться всюди на сторінці */
   const PCT = 50;
   for (const e of document.querySelectorAll('[data-pct]')) e.textContent = PCT;
+  /* ціна зі знижкою рахується від повної ціни в data-sale */
+  for (const e of document.querySelectorAll('[data-sale]')) e.textContent = Math.round(+e.dataset.sale * (100 - PCT) / 100).toLocaleString('uk-UA').replace(/\s/g, '\u00a0');
   /* Опис обраної лампи: показується той, що обраний у перемикачі */
   const showTab = id => { for (const p of ['panel', 'truba']) document.getElementById(p).hidden = p !== id; };
   const pickLamp = id => { const b = picker.querySelector('button[data-lamp^="' + (id === 'truba' ? 'truba' : 'panel') + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); else showTab(id); };
