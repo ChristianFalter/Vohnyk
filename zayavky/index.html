@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0805">
-<title>Vohnyk — заявки й відгуки</title>
+<title>Vohnyk — вхід</title>
 <link rel="icon" href="data:,">
 <!--
   Тут немає жодних заявок. Сторінка бере їх зі скрипта таблиці після входу через Google,
@@ -57,6 +57,10 @@ html,body{margin:0;background:#0e0805}
 .vk-gate{max-width:360px;margin:15vh auto 0;padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 .vk-gate h1{margin:0;padding:0}
 .vk-gate p{margin:0;color:var(--c2);font-size:15px;line-height:22px}
+#mine .vk-out{justify-self:auto;margin-top:-8px}
+.vk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--mustard);color:#1A0F04;font-weight:700;font-size:16px;line-height:24px;text-decoration:none}
+.vk-btn:hover{background:#F0B42D}
+.vk-btn:focus-visible{outline:2px solid #00C8FA;outline-offset:2px}
 .vk-gate p.err{color:#ff6b6b}
 #gbtn{min-height:44px;display:flex;justify-content:center}
 .vk-out{justify-self:end;font:inherit;font-size:13px;line-height:16px;color:var(--c3);background:none;border:0;padding:8px 12px;cursor:pointer}
@@ -79,9 +83,16 @@ window.VK = {
 <div class="vk">
   <div class="vk-card vk-gate" id="gate">
     <div class="vk-logo"><i></i>Vohnyk</div>
-    <h1>Заявки</h1>
-    <p id="msg">Увійди своїм Google-акаунтом, щоб побачити заявки й відгуки.</p>
+    <h1>Вхід</h1>
+    <p id="msg">Увійдіть своїм Google-акаунтом.</p>
     <div id="gbtn"></div>
+  </div>
+  <div class="vk-card vk-gate" id="mine" hidden>
+    <div class="vk-logo"><i></i>Vohnyk</div>
+    <h1>Мої замовлення</h1>
+    <p>Тут з'являться ваші замовлення.</p>
+    <a class="vk-btn" href="/">Перейти на сайт Vohnyk</a>
+    <button type="button" class="vk-out" id="mineOut">Вийти</button>
   </div>
   <div class="vk-wrap" id="app" hidden>
     <div class="vk-logo"><i></i>Vohnyk</div>
@@ -120,7 +131,7 @@ window.VK = {
 (() => {
 const C = window.VK, KEY = 'vk_idt';
 const $ = id => document.getElementById(id);
-const gate = $('gate'), app = $('app'), msg = $('msg');
+const gate = $('gate'), app = $('app'), msg = $('msg'), mine = $('mine');
 let tok = null, exp = 0, gisInit = false, leads = [], fbs = [], filter = '';
 const now = () => Math.floor(Date.now() / 1000);
 const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'err' : ''; };
@@ -131,7 +142,7 @@ function dropToken() { tok = null; exp = 0; try { sessionStorage.removeItem(KEY)
 try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (s && s.t && s.exp - now() > 90) { tok = s.t; exp = s.exp; } } catch (e) {}
 
 function showGate(text, bad) {
-  app.hidden = true; gate.hidden = false;
+  app.hidden = true; mine.hidden = true; gate.hidden = false; document.title = 'Vohnyk — вхід';
   if (text) say(text, bad);
   initGis();
 }
@@ -145,24 +156,29 @@ function initGis() {
 }
 window.__gis = () => { if (!gate.hidden) initGis(); };
 function onCredential(r) {
-  if (!r || !r.credential || !setToken(r.credential)) { say('Вхід не вдався. Спробуй ще раз.', true); return; }
+  if (!r || !r.credential || !setToken(r.credential)) { say('Вхід не вдався. Спробуйте ще раз.', true); return; }
   load();
 }
 
 async function load(retried) {
-  say('Завантажую заявки…');
+  say('Завантажую…');
   let r;
   try {
     const res = await fetch(C.api, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ op: 'leads', token: tok }) });
     r = await res.json();
-  } catch (e) { showGate('Не вдалося зв’язатися з таблицею. Перевір інтернет і онови сторінку.', true); return; }
-  if (r && r.error === 'auth') {
-    dropToken(); try { google.accounts.id.disableAutoSelect(); } catch (e) {}
-    showGate(r.why === 'not_owner' ? 'Цей Google-акаунт не має доступу до заявок.' : 'Увійди ще раз, щоб побачити заявки.', r.why === 'not_owner');
+  } catch (e) { showGate('Не вдалося з’єднатися. Перевірте інтернет і оновіть сторінку.', true); return; }
+  /* будь-хто інший після входу бачить свою (поки порожню) сторінку; скрипт не віддає йому жодного рядка */
+  if (r && r.error === 'auth' && r.why === 'not_owner') {
+    gate.hidden = true; app.hidden = true; mine.hidden = false; document.title = 'Vohnyk — мої замовлення';
     return;
   }
-  if (!r || r.error || !Array.isArray(r.values)) { showGate('Не вдалося прочитати таблицю з заявками.', true); return; }
+  if (r && r.error === 'auth') {
+    dropToken(); try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+    showGate('Увійдіть ще раз.');
+    return;
+  }
+  if (!r || r.error || !Array.isArray(r.values)) { showGate('Не вдалося завантажити дані. Оновіть сторінку.', true); return; }
   leads = parse(r.values); fbs = parse(Array.isArray(r.feedback) ? r.feedback : []);
   gate.hidden = true; app.hidden = false; render(); drawFb(); fromHash();
 }
@@ -254,7 +270,8 @@ for (const b of document.querySelectorAll('#filter button')) b.addEventListener(
   for (const x of document.querySelectorAll('#filter button')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
   drawList();
 });
-$('out').addEventListener('click', () => { dropToken(); leads = []; try { google.accounts.id.disableAutoSelect(); } catch (e) {} $('list').replaceChildren(); showGate('Ти вийшов. Увійди знову, щоб побачити заявки.'); });
+$('out').addEventListener('click', () => { dropToken(); leads = []; try { google.accounts.id.disableAutoSelect(); } catch (e) {} $('list').replaceChildren(); showGate('Ви вийшли.'); });
+$('mineOut').addEventListener('click', () => { dropToken(); try { google.accounts.id.disableAutoSelect(); } catch (e) {} showGate('Ви вийшли.'); });
 
 if (tok && exp - now() > 90) load(); else showGate();
 })();
