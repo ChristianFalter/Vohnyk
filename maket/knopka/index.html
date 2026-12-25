@@ -46,11 +46,12 @@ h1{margin:8px 0 0;font-size:28px;line-height:36px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.glow-btn{transition:none}}
 
 /* варіант із Digital plasma, налаштування за замовчуванням */
-.dp-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 20px 0 24px;border-radius:999px;color:#fff;font-weight:700;font-size:16px;line-height:24px;text-decoration:none;white-space:nowrap;cursor:pointer;background:#111116;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 10px 32px rgba(0,0,0,.45);transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.dp-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 20px 0 24px;border-radius:999px;color:#17305E;font-weight:700;font-size:16px;line-height:24px;text-decoration:none;white-space:nowrap;cursor:pointer;background:linear-gradient(115deg,#eef2f8,#b9c8e8 45%,#f7d6c2 70%,#eef1f6);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 18px rgba(255,255,255,.35),0 10px 32px rgba(0,0,0,.4);transition:transform .15s;-webkit-tap-highlight-color:transparent}
 .dp-btn .dp-bg{position:absolute;inset:0;border-radius:inherit;z-index:-1}
-.dp-btn span,.dp-btn svg{text-shadow:0 1px 8px rgba(0,0,0,.45)}
-.dp-btn svg{flex:none;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
+.dp-btn span{text-shadow:0 0 10px rgba(255,255,255,.6)}
+.dp-btn svg{flex:none}
+.dp-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 2px 6px rgba(255,255,255,.55)}
 .dp-btn:active{transform:scale(.97)}
 .dp-btn:focus-visible{outline:2px solid #00C8FA;outline-offset:3px}
 .dp-btn.w360{max-width:360px;width:100%}
@@ -67,13 +68,13 @@ h1{margin:8px 0 0;font-size:28px;line-height:36px;font-weight:700}
   </div>
 
   <section class="stage dark" aria-label="Digital plasma на кнопці">
-    <p class="cap">Digital plasma, твої налаштування: перший екран, десктоп</p>
-    <a class="dp-btn" href="#"><digital-plasma class="dp-bg"></digital-plasma><span>Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <p class="cap">Digital plasma у світлих кольорах: перший екран, десктоп</p>
+    <a class="dp-btn" href="#"><digital-plasma class="dp-bg" colors="#eef2f8,#b9c8e8,#f7d6c2,#d9def0,#ffffff" background="#eef1f6" mesh="1" rings="3" ring-width=".2" iridescence=".5" edge-glow=".35" flow=".25" particles=".25" grain=".02"></digital-plasma><span>Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </section>
 
   <section class="stage amber" aria-label="Digital plasma, мобільний">
     <p class="cap">Digital plasma: мобільний, нижня кнопка до 360 px</p>
-    <a class="dp-btn w360" href="#"><digital-plasma class="dp-bg"></digital-plasma><span>Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="dp-btn w360" href="#"><digital-plasma class="dp-bg" colors="#eef2f8,#b9c8e8,#f7d6c2,#d9def0,#ffffff" background="#eef1f6" mesh="1" rings="3" ring-width=".2" iridescence=".5" edge-glow=".35" flow=".25" particles=".25" grain=".02"></digital-plasma><span>Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </section>
 
   <section class="stage dark" aria-label="На першому екрані">
