@@ -86,7 +86,7 @@ void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=vec2(uv.x*r.x/r.y,uv.y)*1.4;
 float f=fbm(q*1.2+vec2(t*.05,-t*.03)+fbm(q+t*.04));
 vec3 cream=vec3(1.,.972,.925),milk=vec3(.985,.955,.93),amber=vec3(.98,.84,.6);
 vec3 c=mix(milk,cream,smoothstep(.2,.8,f));c=mix(c,amber,smoothstep(.55,.95,f)*.55);
-float band=exp(-pow((uv.x-fract(t*.06)*1.6+.3)*3.2-(uv.y-.5),2.)*2.2);c+=vec3(1.,.95,.85)*band*.18;
+float bd=(uv.x-fract(t*.06)*1.6+.3)*3.2-(uv.y-.5);float band=exp(-bd*bd*2.2);c+=vec3(1.,.95,.85)*band*.18;
 c=mix(c,vec3(1.),.08*(1.-uv.y));gl_FragColor=vec4(c,1.);}`;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let forceNoGl = false, forceCalm = false;
