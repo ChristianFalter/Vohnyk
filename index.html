@@ -297,6 +297,18 @@ footer .wrap{padding-inline:28px}
   .steps{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Головна кнопка зі світлою плазмою Digital plasma (25.12): перший екран, нижня кнопка, кнопка у формі заявки */
+.btn.plasma{isolation:isolate;overflow:hidden;gap:8px;padding:0 20px 0 24px;color:#17305E;font-weight:700;white-space:nowrap;
+  background:linear-gradient(115deg,#f3f5fa,#9fb4e2 45%,#f2bd9c 70%,#eef1f6);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 18px rgba(255,255,255,.35),0 10px 32px rgba(0,0,0,.4)}
+.btn.plasma:not(.dock){position:relative}
+.btn.plasma .dp-bg{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
+.btn.plasma::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 2px 6px rgba(255,255,255,.55)}
+.btn.plasma .lbl{text-shadow:0 0 10px rgba(255,255,255,.6)}
+.btn.plasma svg{flex:none}
+.btn.plasma:hover{background:linear-gradient(115deg,#f3f5fa,#9fb4e2 45%,#f2bd9c 70%,#eef1f6);box-shadow:0 0 0 1.5px #fff,0 0 26px rgba(255,255,255,.5),0 10px 32px rgba(0,0,0,.4)}
+.btn.plasma:focus-visible{outline:2px solid #00C8FA;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -313,7 +325,7 @@ footer .wrap{padding-inline:28px}
   <div class="top"><div class="wrap">
     <h1>Створюємо <br>затишок</h1>
     <p class="lead">LED-лампи на дерев'яній основі з теплим білим світлом</p>
-    <a class="btn hcta" href="#zayavka">Дізнатись про старт продажів</a>
+    <a class="btn hcta plasma" href="#zayavka"><digital-plasma class="dp-bg" aria-hidden="true" colors="#f3f5fa,#9fb4e2,#f2bd9c,#c4cfee,#ffffff" background="#eef1f6" mesh="1" scale=".5" speed="1.4" rings="2" ring-width=".12" iridescence=".3" edge-glow=".2" flow=".15" particles=".15" grain=".015" quality=".75"></digital-plasma><span class="lbl">Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div></div>
   <div class="over"><div class="wrap">
     <p class="segcap" aria-hidden="true">Дві моделі</p>
@@ -396,7 +408,7 @@ footer .wrap{padding-inline:28px}
       <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="field"><span>Коментар, якщо хочете (наприклад, для якої кімнати)</span><textarea id="note" name="note"></textarea></label>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn" type="submit">Дізнатись про старт продажів</button>
+      <button class="btn plasma" type="submit"><digital-plasma class="dp-bg" aria-hidden="true" colors="#f3f5fa,#9fb4e2,#f2bd9c,#c4cfee,#ffffff" background="#eef1f6" mesh="1" scale=".5" speed="1.4" rings="2" ring-width=".12" iridescence=".3" edge-glow=".2" flow=".15" particles=".15" grain=".015" quality=".75"></digital-plasma><span class="lbl">Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
     </form>
   </div>
 </div></section>
@@ -438,7 +450,7 @@ footer .wrap{padding-inline:28px}
     <button type="button" class="btn" id="fbOk">Закрити</button>
   </div>
 </dialog>
-<a class="btn frost dock" href="#zayavka">Дізнатись про старт продажів</a>
+<a class="btn frost dock plasma" href="#zayavka"><digital-plasma class="dp-bg" aria-hidden="true" colors="#f3f5fa,#9fb4e2,#f2bd9c,#c4cfee,#ffffff" background="#eef1f6" mesh="1" scale=".5" speed="1.4" rings="2" ring-width=".12" iridescence=".3" edge-glow=".2" flow=".15" particles=".15" grain=".015" quality=".75"></digital-plasma><span class="lbl">Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
 <footer><div class="wrap"><span>Vohnyk · ручна збірка в Україні · 2026</span><a href="#zayavka">Залишити заявку</a></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -1110,11 +1122,11 @@ void main(){
     };
     if (!data.name || !data.contact){ err.textContent = 'Вкажіть, будь ласка, ім\'я і контакт.'; return; }
     err.textContent = '';
-    const sb = f.querySelector('button[type=submit]'), label = sb.textContent;
-    sending = true; sb.disabled = true; sb.textContent = 'Надсилаємо…';
+    const sb = f.querySelector('button[type=submit]'), lb = sb.querySelector('.lbl') || sb, label = lb.textContent;
+    sending = true; sb.disabled = true; lb.textContent = 'Надсилаємо…';
     if (ENDPOINT){
       try { await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: new URLSearchParams(data)}); }
-      catch(_) { err.textContent = 'Не вдалося надіслати. Спробуйте ще раз трохи пізніше.'; sending = false; sb.disabled = false; sb.textContent = label; return; }
+      catch(_) { err.textContent = 'Не вдалося надіслати. Спробуйте ще раз трохи пізніше.'; sending = false; sb.disabled = false; lb.textContent = label; return; }
     }
     f.reset();
     $('formBox').innerHTML = '<div class="done glass"><h3>Дякуємо!</h3><p>Ми напишемо вам, щойно перша партія Vohnyk буде готова.</p></div>';
