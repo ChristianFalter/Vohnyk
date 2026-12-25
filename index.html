@@ -994,7 +994,8 @@ void main(){
   const dock = document.querySelector('.btn.dock'), zay = $('zayavka');
   if (dock && zay){ const upd = () => { const r = zay.getBoundingClientRect();
       /* на десктопі на першому екрані вже є кнопка під заголовком, тож липка з'являється лише нижче */
-      dock.classList.toggle('away', r.top < innerHeight - 40 || (DESK.matches && scrollY < innerHeight * .6)); };
+      const off = r.top < innerHeight - 40 || (DESK.matches && scrollY < innerHeight * .6); dock.classList.toggle('away', off);
+      const dp = dock.querySelector('digital-plasma'); if (dp && dp.pause && dp._off !== off){ dp._off = off; off ? dp.pause() : dp.play(); } };
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); }
 
 
