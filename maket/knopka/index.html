@@ -91,8 +91,9 @@ vec3 pearl=mix(vec3(.925,.935,.955),vec3(.985,.988,.995),uv.y);
 vec3 blue=mix(vec3(.66,.73,.87),vec3(.80,.85,.94),uv.y*.6+.2*sin(t*.4+p.x));
 vec3 col=mix(pearl,blue,blob);
 /* тонка тепла персикова облямівка на самій межі, як заломлення в склі */
-float rim=exp(-pow((d1+.035)/.028,2.))*(1.-e1*.6)*e2;
-float rim2=exp(-pow((d1-.02)/.012,2.))*e2;
+float ra=(d1+.035)/.028,rb=(d1-.02)/.012;
+float rim=exp(-ra*ra)*(1.-e1*.6)*e2;
+float rim2=exp(-rb*rb)*e2;
 col=mix(col,vec3(1.,.80,.62),rim*.75);col=mix(col,vec3(.98,.9,1.),rim2*.35);
 /* легкий внутрішній блиск угорі */
 col+=vec3(1.)*smoothstep(.55,1.,uv.y)*.06;
