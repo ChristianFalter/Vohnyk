@@ -44,6 +44,16 @@ h1{margin:8px 0 0;font-size:28px;line-height:36px;font-weight:700}
 .glow-btn:focus-visible{outline:2px solid #00C8FA;outline-offset:3px}
 .glow-btn.w360{max-width:360px}
 @media(prefers-reduced-motion:reduce){.glow-btn{transition:none}}
+
+/* варіант із Digital plasma, налаштування за замовчуванням */
+.dp-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 20px 0 24px;border-radius:999px;color:#fff;font-weight:700;font-size:16px;line-height:24px;text-decoration:none;white-space:nowrap;cursor:pointer;background:#111116;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 10px 32px rgba(0,0,0,.45);transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.dp-btn .dp-bg{position:absolute;inset:0;border-radius:inherit;z-index:-1}
+.dp-btn span,.dp-btn svg{text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.dp-btn svg{flex:none;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
+.dp-btn:active{transform:scale(.97)}
+.dp-btn:focus-visible{outline:2px solid #00C8FA;outline-offset:3px}
+.dp-btn.w360{max-width:360px;width:100%}
 </style>
 </head>
 <body>
@@ -56,8 +66,18 @@ h1{margin:8px 0 0;font-size:28px;line-height:36px;font-weight:700}
     <button type="button" id="tCalm" aria-pressed="false">Спокійний режим</button>
   </div>
 
+  <section class="stage dark" aria-label="Digital plasma на кнопці">
+    <p class="cap">Digital plasma, твої налаштування: перший екран, десктоп</p>
+    <a class="dp-btn" href="#"><digital-plasma class="dp-bg"></digital-plasma><span>Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </section>
+
+  <section class="stage amber" aria-label="Digital plasma, мобільний">
+    <p class="cap">Digital plasma: мобільний, нижня кнопка до 360 px</p>
+    <a class="dp-btn w360" href="#"><digital-plasma class="dp-bg"></digital-plasma><span>Дізнатись про старт продажів</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </section>
+
   <section class="stage dark" aria-label="На першому екрані">
-    <p class="cap">Перший екран, десктоп</p>
+    <p class="cap">Перламутрова: перший екран, десктоп</p>
     <div class="row">
       <a class="glow-btn" href="#">Дізнатись про старт продажів<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
@@ -133,4 +153,5 @@ tGl.addEventListener('click', () => { forceNoGl = !forceNoGl; tGl.setAttribute('
 tCalm.addEventListener('click', () => { forceCalm = !forceCalm; tCalm.setAttribute('aria-pressed', forceCalm); for (const it of items) draw(it, performance.now()); kick(); });
 })();
 </script>
+<script src="digital-plasma.js"></script>
 </body></html>
