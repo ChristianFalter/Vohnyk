@@ -69,6 +69,12 @@ html,body{margin:0;background:#0e0805}
 .vk-pane{display:grid;gap:8px}
 .vk-item.vk-hit{box-shadow:inset 0 0 0 2px var(--mustard)}
 .vk-item{scroll-margin-top:24px}
+
+/* Кути squircle (26.12): радіус із системи (--r) не міняється, росте лише намальований; пігулки без змін */
+@supports (corner-shape: superellipse(2)){
+  .vk-card:not(.vk-seg):not(.vk-chip){--r:24px;corner-shape:superellipse(2);border-radius:calc(var(--r) * 1.84)}
+  .vk-card.vk-empty:not(.vk-seg){corner-shape:superellipse(1.48);border-radius:calc(var(--r) * 1.33)}
+}
 </style>
 <script>
 // Не секрети: без входу власника таблиці ці дві адреси нічого не дають.

@@ -313,6 +313,15 @@ footer .wrap{padding-inline:var(--screen-inset-x)}
 .btn.plasma svg{flex:none}
 .btn.plasma:hover{background:linear-gradient(115deg,#f3f5fa,#9fb4e2 45%,#f2bd9c 70%,#eef1f6);box-shadow:0 0 0 1.5px #fff,0 0 26px rgba(255,255,255,.5),0 10px 32px rgba(0,0,0,.4)}
 .btn.plasma:focus-visible{outline:2px solid #00C8FA;outline-offset:3px}
+
+/* Кути squircle (26.12): радіус із системи (--r) не міняється, росте лише намальований; поза @supports звичайний радіус. Пігулки й кола без змін */
+@supports (corner-shape: superellipse(2)){
+  html .glass:not(.ctrl),html .shot,html .shots2 img,html .pick label,html .offer{--r:32px;corner-shape:superellipse(2);border-radius:calc(var(--r) * 1.84)}
+  html textarea{--r:24px;corner-shape:superellipse(2);border-radius:calc(var(--r) * 1.84)}
+  /* нижчі за 3,7 радіуса (за найменшою висотою): картки переваг, розміру, «чому» і кроки */
+  html .feat.glass,html .size.glass,html .why>.glass,html .step.glass{corner-shape:superellipse(1.48);border-radius:calc(var(--r) * 1.33)}
+  .btn.plasma .dp-bg,.btn.plasma::after{corner-shape:inherit}
+}
 </style>
 </head>
 <body>
