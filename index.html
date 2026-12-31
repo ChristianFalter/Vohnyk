@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Vohnyk — Створюємо затишок">
 <meta name="twitter:description" content="Vohnyk: лампи «Стовп» і «Багаття» теплого білого світла 3000K на дерев'яній основі. Яскравість і ефекти з телефона. Орієнтовно від 3 300 ₴. Залиште заявку, щоб першими дізнатися остаточну ціну.">
 <meta name="twitter:image" content="https://vohnyk.co/img/og.jpg">
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js">
+<link rel="preload" as="script" href="vendor/three.min.js">
 <link rel="preload" as="image" href="img/tex/t0.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t1.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t2.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t3.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t4.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t5.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t6.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t7.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t8.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t9.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t11.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t12.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t13.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t14.webp" type="image/webp"><link rel="preload" as="image" href="img/tex/t15.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -450,7 +450,7 @@ footer .wrap{padding-inline:var(--screen-inset-x)}
 <a class="btn frost dock" href="#zayavka">Дізнатись про старт продажів</a>
 <footer><div class="wrap"><span>Vohnyk · ручна збірка в Україні · 2026</span><a href="#zayavka">Залишити заявку</a></div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script>
 /* Вогник v2: одна 3D-кімната з ялинкою на весь екран (three.js r128). Лампу можна замінити: Труба чи Панель, мала чи велика. */
 function VohnykRoom(THREE, opt = {}){
@@ -860,6 +860,10 @@ void main(){
     const q = new URLSearchParams(location.search), v = ok(q.get('src') || q.get('utm_source'));
     try { if (v) sessionStorage.setItem('vk_src', v); return v || ok(sessionStorage.getItem('vk_src')) || 'direct'; } catch (_) { return v || 'direct'; } })();
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbziX2ipVnT7jEbPtqnkExh7HIAMFmz1v1OQ8wolwfu3vWZV1pWZdtdeMSvZOvyueZEz/exec';
+  /* Надсилає форму й читає відповідь: при межах скрипт відповідає busy (забагато за хвилину) або limit (на сьогодні досить) */
+  const post = async data => { const r = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(data) }); try { return await r.json(); } catch (_) { return { ok: true }; } };
+  const refused = (res, what) => res && res.ok === false && res.error === 'busy' ? 'Зараз забагато ' + what + ' одночасно. Спробуйте, будь ласка, ще раз за хвилину.'
+    : res && res.ok === false && res.error === 'limit' ? 'Сьогодні форма вже не приймає ' + what + '. Спробуйте, будь ласка, завтра.' : '';
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DESK = matchMedia('(min-width:1024px) and (min-aspect-ratio:5/4)');
@@ -1097,8 +1101,9 @@ void main(){
       if (!data.text){ fe.textContent = 'Напишіть, будь ласка, відгук.'; $('fbText').focus(); return; }
       fe.textContent = '';
       const sb = ff.querySelector('button[type=submit]'); busy = true; sb.disabled = true; sb.textContent = 'Надсилаємо…';
-      try { await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) }); }
+      let res; try { res = await post(data); }
       catch (_) { fe.textContent = 'Не вдалося надіслати. Спробуйте ще раз трохи пізніше.'; busy = false; sb.disabled = false; sb.textContent = 'Надіслати'; return; }
+      const no = refused(res, 'відгуків'); if (no){ fe.textContent = no; busy = false; sb.disabled = false; sb.textContent = 'Надіслати'; return; }
       busy = false; sb.disabled = false; sb.textContent = 'Надіслати'; ff.reset(); ff.hidden = true; done.hidden = false; $('fbOk').focus();
     });
   }
@@ -1122,8 +1127,9 @@ void main(){
     const sb = f.querySelector('button[type=submit]'), label = sb.textContent;
     sending = true; sb.disabled = true; sb.textContent = 'Надсилаємо…';
     if (ENDPOINT){
-      try { await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: new URLSearchParams(data)}); }
+      let res; try { res = await post(data); }
       catch(_) { err.textContent = 'Не вдалося надіслати. Спробуйте ще раз трохи пізніше.'; sending = false; sb.disabled = false; sb.textContent = label; return; }
+      const no = refused(res, 'заявок'); if (no){ err.textContent = no; sending = false; sb.disabled = false; sb.textContent = label; return; }
     }
     f.reset();
     $('formBox').innerHTML = '<div class="done glass"><h3>Дякуємо!</h3><p>Ми напишемо вам, щойно перша партія Vohnyk буде готова.</p></div>';
