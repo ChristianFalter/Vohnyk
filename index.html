@@ -1018,7 +1018,7 @@ void main(){
       T.scrollLeft = cur * T.clientWidth; reset(); count(); $('lbX').focus();
     };
     const close = () => { lb.hidden = true; document.documentElement.style.overflow = ''; T.textContent = ''; P.clear(); g = null; if (opener && opener.focus) opener.focus(); };
-    document.querySelectorAll('[role=tabpanel]').forEach(panel => {
+    document.querySelectorAll('#panel, #truba').forEach(panel => {
       const list = [...panel.querySelectorAll('img.shot, .shots2 img')];
       list.forEach((im, i) => { im.tabIndex = 0; im.setAttribute('role', 'button');
         im.addEventListener('click', () => open(list, i));
