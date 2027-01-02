@@ -120,7 +120,7 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
   .hero3d .over .ctrl input{position:absolute;left:50%;top:50%;width:calc(var(--sh,280px) - 32px);flex:none;margin:0;transform:translate(-50%,-50%) rotate(-90deg)}
 }
 
-/* Модалка відгуку (кнопку в хедері прибрано 01.01.2027) */
+/* Модалка відгуку (відкривається з футера, 02.01.2027) */
 nav .links{align-items:center}
 .fbm{width:min(480px,calc(100% - 2 * var(--screen-inset-x)));max-height:calc(100% - 32px);padding:0;border:0;color:var(--c1);background:rgba(20,12,8,.86);overflow:auto}
 .fbm::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -274,6 +274,10 @@ details p{color:var(--c2);padding:0 16px 16px;max-width:none}
 
 footer{padding:32px 0 16px;color:var(--c2);font-size:13px;line-height:16px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+/* посилання у футері; «Залишити відгук» відкриває форму відгуку (02.01.2027, замість кнопки в хедері) */
+footer .flinks{display:flex;flex-wrap:wrap;gap:12px 16px}
+.flink{padding:0;border:0;background:none;font:inherit;color:var(--c1);text-decoration:underline;cursor:pointer}
+.flink:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
 /* текст на рівні екрана стоїть на одній лінії з картками (край екрана 24, 25.12) */
 .glass p,.err{padding-inline:0}
 .faq details p{padding:0 16px 16px}
@@ -446,7 +450,7 @@ footer .wrap{padding-inline:var(--screen-inset-x)}
   </div>
 </dialog>
 <a class="btn frost dock" href="#zayavka">Дізнатись про старт продажів</a>
-<footer><div class="wrap"><span>Vohnyk · ручна збірка в Україні · 2026</span><a href="#zayavka">Залишити заявку</a></div></footer>
+<footer><div class="wrap"><span>Vohnyk · ручна збірка в Україні · 2026</span><span class="flinks"><a href="#zayavka">Залишити заявку</a><button type="button" class="flink" id="fbOpen" aria-haspopup="dialog">Залишити відгук</button></span></div></footer>
 
 <script src="vendor/three.min.js"></script>
 <script>
